@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Checklist de Elden Ring</title>
+<meta name="claude:search" content="Checklist interativo de Elden Ring em português, separado por fases na ordem recomendada: jogo base, Shadow of the Erdtree, Tarnished Pack, NG+ e Nightreign. A pessoa marca chefes, quests, itens e avisos do que se perde, filtra, busca e guarda o progresso. Visual verde-escuro e dourado com uma árvore que acende conforme as fases avançam. Guia, walkthrough, tracker 100%.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1b17);--ink:light-dark(#14241e,#eef3ea);--soft:light-dark(#53645c,#a9bab0);--line:light-dark(#d5ddd6,#2b3f37);--field:light-dark(#eef2ea,#162922);--deep:#16352b;--gold:#f0c64a;--red:light-dark(#b01e2f,#ff8d8d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+.w{max-width:1100px;margin:auto;padding-inline:max(16px,4vw)}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--deep);color:#f6f3e2}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:0 28px}
+.hero h1{font-size:clamp(34px,6vw,52px)}
+.say{padding-block:26px;display:grid;gap:14px}
+.big{font:400 clamp(44px,8vw,72px)/1 Marcellus,Georgia,serif;color:var(--gold)}
+.next{display:block;width:100%;text-align:start;background:var(--gold);color:#14241e;border:0;border-radius:6px;padding:12px 14px;line-height:1.3}
+.next b{display:block;font-size:19px}
+#tree{display:block;width:100%;height:auto}
+#tree g[tabindex]{cursor:pointer}
+@media(max-width:680px){.hero .w{grid-template-columns:minmax(0,1fr)}.say{padding-block:22px 0}#tree{max-height:300px}}
+.tabs{position:sticky;top:0;z-index:5;background:var(--deep);border-top:1px solid #ffffff2e}
+.tabs .w{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;background:none;border:0;border-bottom:4px solid transparent;color:#dfe8dc;padding:10px 12px;font-weight:500}
+.tabs button[aria-selected=true]{border-color:var(--gold);color:#fff;font-weight:700}
+</style>
+<header class="hero"><div class="w">
+ <div class="say">
+  <h1>Checklist de Elden Ring</h1>
+  <div><span class="big" id="pct"></span> <span id="count"></span></div>
+  <button class="next" id="next"></button>
+ </div>
+ <svg id="tree" viewBox="0 0 440 320" role="group" aria-label="Árvore de fases: cada fruto é uma fase"></svg>
+</div></header>
+<nav class="tabs"><div class="w" id="tabs" role="tablist"></div></nav>
+
+<style>
+.tools{padding-block:20px 6px;display:grid;gap:12px}
+.tools input[type=search]{width:100%;min-height:48px;font-size:17px;padding:8px 14px;border:1px solid var(--soft);border-radius:6px;background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--soft);background:none;border-radius:22px;padding:6px 14px}
+.chips button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+:root[data-theme=dark] .chips button[aria-pressed=true]{background:var(--gold);color:#14241e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chips button[aria-pressed=true]{background:var(--gold);color:#14241e}}
+.intro{color:var(--soft);max-width:68ch}
+details.ph{border-top:1px solid var(--line)}
+details.ph>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:16px 0}
+summary::-webkit-details-marker{display:none}
+.n{grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:400 20px Marcellus,Georgia,serif;background:var(--field)}
+.ph.full .n{background:var(--gold);color:#14241e}
+.ph h2{font-size:24px}
+.meta{grid-column:2/-1;color:var(--soft);font-size:15px}
+.tot{font-variant-numeric:tabular-nums;font-weight:700}
+.warn{background:light-dark(#fbe6e6,#3b1b20);padding:12px 14px;border-radius:6px;margin-bottom:14px;max-width:76ch}
+.warn b{color:var(--red)}
+.cols{columns:2 420px;column-gap:40px;padding-bottom:26px}
+.grp{break-inside:avoid-column;margin-bottom:18px}
+.grp.long{break-inside:auto}
+.grp h3{font-size:19px;padding-bottom:6px}
+.it{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 12px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer;break-inside:avoid;min-height:44px}
+.it input{appearance:none;width:24px;height:24px;margin:1px 0 0;border:2px solid var(--soft);border-radius:5px;display:grid;place-items:center;cursor:pointer}
+.it input:checked{background:var(--gold);border-color:var(--gold)}
+.it input:checked::after{content:"";width:6px;height:12px;border:solid #14241e;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.it b{font-weight:700}.it small{display:block;font-size:15.5px;line-height:1.38;color:var(--soft)}
+.it em{font-style:normal;font-weight:700;font-size:14px;color:var(--red);white-space:nowrap}
+.it.ok b{text-decoration:line-through;text-decoration-thickness:1px;color:var(--soft)}
+.none{padding:28px 0;color:var(--soft)}
+.foot{background:var(--field);padding-block:34px;margin-top:20px}
+.foot h2{font-size:26px;margin-bottom:10px}
+.foot .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:34px}
+.ed{padding:10px 0;border-top:1px solid var(--line)}
+.foot textarea{width:100%;min-height:84px;font-size:16px;padding:10px;border:1px solid var(--soft);border-radius:6px;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-block:10px}
+.row button{border:0;border-radius:6px;background:var(--deep);color:#fff;padding:8px 16px}
+.row button.q{background:none;color:var(--red);border:1px solid}
+.foot a{color:inherit}
+</style>
+<main class="w">
+ <div class="tools">
+  <p class="intro" id="intro"></p>
+  <input type="search" id="q" placeholder="Buscar chefe, NPC, item ou lugar" aria-label="Buscar em todas as versões">
+  <div class="chips" id="chips"></div>
+ </div>
+ <div id="list"></div>
+</main>
+<footer class="foot"><div class="w two">
+ <section><h2>O que vem em cada versão</h2>
+  <div class="ed"><b>Jogo base (PS4, PS5, Xbox, PC)</b><br>Aba Jogo base. As abas da DLC e do Tarnished Pack exigem compra à parte.</div>
+  <div class="ed"><b>Shadow of the Erdtree Edition</b><br>Jogo base e DLC. Não traz o Tarnished Pack.</div>
+  <div class="ed"><b>Tarnished Edition (Switch 2)</b><br>Jogo base, DLC e todo o conteúdo do Tarnished Pack.</div>
+  <div class="ed"><b>Nightreign (PS4, PS5, Xbox, PC)</b><br>Jogo separado, com mapa e progresso próprios. A DLC dele é The Forsaken Hollows.</div>
+ </section>
+ <section><h2>Seu progresso</h2>
+  <p id="where"></p>
+  <div class="row"><button id="copy">Copiar progresso</button><button id="load">Carregar código</button><button id="reset" class="q">Zerar tudo</button></div>
+  <textarea id="code" aria-label="Código de progresso" placeholder="Cole aqui um código copiado de outro aparelho"></textarea>
+  <p id="msg" role="status"></p>
+ </section>
+ <section><h2>Como usar</h2>
+  <p>Os nomes estão em inglês para facilitar a busca em wikis. A lista cobre a rota, os chefes, as quests e os itens que mudam o jogo; não inclui cada baú ou material. Níveis são aproximados.</p>
+  <p style="margin-top:10px">Para conferir detalhes: <a href="https://eldenring.wiki.fextralife.com/Side+Quests">quests</a>, <a href="https://eldenring.wiki.fextralife.com/Legendary+Equipment">lendários</a>, <a href="https://eldenring.wiki.fextralife.com/Elden_Ring_Tarnished_Edition">Tarnished Edition</a>, <a href="https://consolepulse.com/multiplatform/elden-ring/guides/elden-ring-point-of-no-return-missables-guide">pontos sem volta</a>, <a href="https://www.gamepressure.com/elden-ring/all-quests/zd114c4">quests da DLC</a> e <a href="https://game8.co/games/Elden-Ring-Nightreign/archives/524897">Nightreign</a>.</p>
+ </section>
+</div></footer>
+<script>
+const DATA=[
+{id:'base',name:'Jogo base',intro:'Treze fases na ordem mais segura para não perder quests. O que tem a marca “perdível” some se você avançar demais.',ph:[
+['limgrave','Limgrave','Nível 1 a 25, arma até +3','',`
+M Liberar o Torrent e o level up :: Descanse em três Sites of Grace do mundo aberto (Gatefront é o caminho natural) e aceite o acordo da Melina.
+M Chegar à Roundtable Hold :: Melina oferece a ida quando você avança. Fale com todos: Gideon, Fia, Corhyn, D, Hewg, Diallos.
+E Crafting Kit com o Kalé :: Church of Elleh.
+E Spirit Calling Bell :: Church of Elleh à noite, com a Renna, depois de liberar o Torrent. Se ela sumir, compre com as Twin Maiden Husks.
+E Flask of Wondrous Physick :: Third Church of Marika.
+E Whetstone Knife :: Porão das Gatefront Ruins. Libera a troca de Ashes of War.
+E Mapas de Limgrave West e East :: Gatefront e a estrada ao sul de Mistwood.
+E Metade esquerda do Dectus Medallion :: Torre do Fort Haight.
+E Fringefolk Hero's Grave :: Dungeon na área inicial. Precisa de duas Stonesword Keys.
+Q Varré, primeiro encontro :: Ao lado da primeira graça, The First Step.
+Q! Boc the Seamster :: Ele é uma árvore que fala, a leste da Agheel Lake. Acerte a árvore, depois ajude na Coastal Cave.
+Q! Blaidd, primeiro encontro :: Uivo nas Mistwood Ruins. Fale com o Kalé para aprender Finger Snap, volte e chame. Depois invoque Blaidd contra Darriwil.
+Q! Kenneth Haight :: Grita de uma ruína na estrada a leste. Retome o Fort Haight e volte para falar com ele.
+Q! Roderika :: Stormhill Shack. Pegue a Spirit Jellyfish com ela antes de seguir.
+Q! Yura, caçador de dedos sangrentos :: Seaside Ruins, perto do Agheel. Depois ajude contra Nerijus, no rio de Murkwater.
+Q! Sorceress Sellen :: Porão das Waypoint Ruins, depois do Mad Pumpkin Head.
+Q! Alexander, preso no buraco :: Norte de Stormhill, perto da Saintsbridge. Use ataques pesados.
+Q! D, Hunter of the Dead :: Perto de Summonwater Village. Derrote o Tibia Mariner e leve a Deathroot a ele para abrir o caminho até Gurranq.
+Q! Patches :: Murkwater Cave. Poupe quando ele se render.
+Q Knight Bernahl :: Warmaster's Shack. Vende Ashes of War.
+B Tree Sentinel :: Estrada da Church of Elleh.
+B Flying Dragon Agheel :: Lago central. Dá Dragon Heart.
+B Bloodhound Knight Darriwil :: Forlorn Hound Evergaol.
+B Crucible Knight :: Stormhill Evergaol. Pode ficar para depois.
+B Night's Cavalry :: Ponte ao norte da Agheel Lake, à noite.
+B Deathbird :: Perto do Warmaster's Shack, à noite.
+B Bell Bearing Hunter :: Warmaster's Shack à noite, com o Bernahl ausente.
+B Mad Pumpkin Head :: Waypoint Ruins.
+B Tibia Mariner :: Summonwater Village.
+B Beastman of Farum Azula :: Groveside Cave.
+B Demi-Human Chiefs :: Coastal Cave.
+B Guardian Golem :: Highroad Cave.
+B Stonedigger Troll :: Limgrave Tunnels.
+B Black Knife Assassin :: Deathtouched Catacombs.
+B Grave Warden Duelist :: Murkwater Catacombs.
+B Erdtree Burial Watchdog :: Stormfoot Catacombs.
+B Ulcerated Tree Spirit :: Fim do Fringefolk Hero's Grave.
+`],
+['weeping','Weeping Peninsula','Nível 15 a 30, arma até +3','',`
+M Castle Morne e Leonine Misbegotten :: Opcional na história, mas é o melhor treino antes de Margit. Dá a lendária Grafted Blade Greatsword.
+E Mapa de Weeping Peninsula :: Estrada ao norte do Castle Morne.
+E Sacred Tears das três igrejas :: Fourth Church of Marika, Church of Pilgrimage e Callu Baptismal Church.
+E Walking Mausoleum :: Quebre as cracas das patas. Serve para duplicar Remembrances.
+E Oridys's Rise :: Ache as três tartarugas espectrais. Dá uma Memory Stone.
+Q! Irina e Edgar :: Pegue a carta com Irina na estrada, entregue a Edgar no topo do Castle Morne, vença o chefe e volte aos dois.
+B Erdtree Avatar :: Minor Erdtree.
+B Ancient Hero of Zamor :: Weeping Evergaol. Dá o Radagon's Scarseal.
+B Night's Cavalry da península :: Estrada do Castle Morne, à noite.
+B Deathbird da península :: Perto do Castle Morne Rampart, à noite.
+B Cemetery Shade :: Tombsward Catacombs. Dá a lendária Lhutel the Headless.
+B Erdtree Burial Watchdog :: Impaler's Catacombs.
+B Runebear :: Earthbore Cave.
+B Miranda the Blighted Bloom :: Tombsward Cave.
+B Scaly Misbegotten :: Morne Tunnel.
+`],
+['stormveil','Stormveil Castle','Nível 25 a 40, arma +3 a +4','Fale com Nepheli e Rogier dentro do castelo antes de entrar na arena do Godrick.',`
+M Margit, the Fell Omen :: Castleward Tunnel. Margit's Shackle, vendida pelo Patches, segura ele por instantes.
+M Godrick the Grafted :: Primeira Great Rune.
+M Ativar a runa do Godrick :: Divine Tower of Limgrave, pela ponte do castelo.
+M Falar com Enia :: Sala dos Two Fingers na Roundtable Hold. Troca Remembrances.
+E Iron Whetblade :: Sala perto do pátio, atrás de uma estátua de imp.
+E Chrysalids' Memento :: Sala com os corpos enxertados. Leve à Roderika.
+Q! Rogier, primeiro encontro :: Capela dentro do castelo. Depois da luta com Godrick ele vai para a Roundtable Hold.
+Q! Rogier, mancha de sangue no subsolo :: Desça até o fundo do castelo, toque a mancha ao lado do rosto gigante e conte a ele. Dali vem a busca pela Black Knifeprint.
+Q! Nepheli Loux :: Sala perto da arena do Godrick. Fale até o fim e invoque na luta.
+Q! Gatekeeper Gostoc :: Fale no portão. Não o mate: ele fecha a quest de Nepheli e Kenneth.
+Q! Roderika vira spirit tuner :: Entregue o Memento, fale com ela na Roundtable, depois com Hewg, e repita até ela assumir a função.
+B Crucible Knight do castelo :: Pátio lateral, opcional.
+B Ulcerated Tree Spirit do subsolo :: Guarda a mancha de sangue do Rogier.
+`],
+['liurnia','Liurnia of the Lakes','Nível 35 a 65, arma +5 a +8','Não entregue a Fingerslayer Blade à Ranni, na fase 6, sem terminar o que quiser do Seluvis. Fale com Blaidd, Iji e Seluvis agora.',`
+M Glintstone Key :: Atrás do dragão Smarag, a oeste da academia.
+M Red Wolf of Radagon :: Raya Lucaria.
+M Rennala, Queen of the Full Moon :: Libera redistribuir atributos com Larval Tears.
+E Mapas de Liurnia East, North e West :: Academy Gate Town, lago e estrada da Caria Manor.
+E Radagon Icon :: Segundo andar do Debate Parlor. Talismã lendário.
+E Sword of Night and Flame :: Baú na Caria Manor. Arma lendária.
+E Carian Study Hall :: Explore agora. Você volta com a Carian Inverted Statue.
+E The Four Belfries :: Imbued Sword Keys levam a áreas escondidas, incluindo a revanche com o Grafted Scion.
+E Metade direita do Haligtree Medallion :: Com Albus, disfarçado de jarro na Village of the Albinaurics.
+Q! Ranni, contrato inicial :: Passe pela Caria Manor até Ranni's Rise. Aceite servir a ela e fale com Blaidd, Iji e Seluvis na torre.
+Q! Seluvis :: Decida para quem vai a poção. Depois ache o porão das marionetes nas ruínas perto da torre dele.
+Q! Nepheli na Village of the Albinaurics :: Fale antes do Omenkiller, depois converse com ela e Gideon na Roundtable. O Stormhawk King, na Chapel of Anticipation, faz a quest continuar.
+Q! Latenna the Albinauric :: Com a metade do medalhão, atravesse a Lakeside Crystal Cave até o Slumbering Wolf's Shack.
+Q! Rya, o colar roubado :: Pavilhão a oeste do Scenic Isle. Compre o colar do Boggart no Boilprawn Shack e receba o convite do Volcano Manor.
+Q! Blackguard Big Boggart :: Compre os camarões e faça amizade. Ele reaparece perto de Leyndell.
+Q! Hyetta :: Lake-Facing Cliffs. Leve Shabriri Grapes, incluindo a do Edgar, que invade no Revenger's Shack.
+Q! Diallos e Lanya :: Fale na Roundtable, depois encontre os dois no Academy Gate Town.
+Q! Thops :: Church of Irith. Dê a ele a segunda Glintstone Key, achada dentro da academia.
+Q! Yura na ponte da academia :: Sinal vermelho perto do portão principal de Raya Lucaria.
+Q! Varré, Rose Church :: Depois do Godrick. Faça três invasões ou, offline, vença Magnus nas Writheblood Ruins. Dá o atalho para Mohgwyn Palace.
+Q! Fia, Weathered Dagger :: Deixe Fia abraçar você, receba a adaga e mostre a D. Conclua antes o que quiser comprar dele.
+Q! Rogier e a maldição :: Leve a Black Knifeprint, da Black Knife Catacombs, e fale com Ranni sobre a marca.
+Q! Boc na Lake-Facing Cliffs :: Traga a costura: Gold Sewing Needle na Church of Vows e as Tailoring Tools dos demi-humanos na Coastal Cave.
+Q Miriel, Pastor of Vows :: Church of Vows. Entregue pergaminhos e livros de oração; aqui também se absolvem pecados.
+Q! Jar Bairn em Jarburg :: Fale várias vezes, recarregando a área.
+Q! Patches no Scenic Isle :: Vende de novo se foi poupado.
+B Royal Knight Loretta :: Caria Manor, no caminho da Ranni.
+B Glintstone Dragon Smarag :: Oeste da academia.
+B Glintstone Dragon Adula, primeiro encontro :: Three Sisters. Foge e volta na fase 6.
+B Omenkiller :: Village of the Albinaurics.
+B Magma Wyrm Makar :: Ruin-Strewn Precipice, caminho alternativo para Altus.
+B Adan, Thief of Fire :: Malefactor's Evergaol. Dá Flame of the Fell God, lendária.
+B Bols, Carian Knight :: Cuckoo's Evergaol.
+B Onyx Lord :: Royal Grave Evergaol.
+B Royal Revenant :: Kingsrealm Ruins.
+B Bell Bearing Hunter de Liurnia :: Church of Vows, à noite.
+B Night's Cavalry de Liurnia (2) :: Estrada leste e Gate Town Bridge, à noite.
+B Death Rite Bird e Deathbird :: Gate Town e Scenic Isle, à noite.
+B Tibia Mariner de Liurnia :: Carian Study Hall, a leste.
+B Erdtree Avatars (2) :: Minor Erdtrees a nordeste e sudoeste.
+B Cleanrot Knight :: Stillwater Cave.
+B Bloodhound Knight :: Lakeside Crystal Cave.
+B Crystalians :: Academy Crystal Cave e Raya Lucaria Crystal Tunnel.
+B Spirit-Caller Snail :: Road's End Catacombs.
+B Cemetery Shade e Black Knife Assassin :: Black Knife Catacombs, a segunda atrás de parede ilusória.
+B Erdtree Burial Watchdog de Liurnia :: Cliffbottom Catacombs.
+`],
+['caelid','Caelid, Dragonbarrow e Siofra','Nível 60 a 80, arma +8 a +12','Chegar a Altus pode iniciar o festival e pular diálogos de Blaidd e Alexander. Encontre os dois antes.',`
+M Starscourge Radahn :: Redmane Castle durante o festival. Começa ao chegar a Altus ou ao avançar com a Ranni. Abre Nokron e é exigido pela DLC.
+E Mapas de Caelid e Dragonbarrow :: Estrada sul de Caelid e entrada de Dragonbarrow.
+E Siofra River e seu mapa :: Elevador do Siofra River Well, em Mistwood.
+E Radagon's Soreseal e metade direita do Dectus :: Fort Faroth.
+E Sellia, Town of Sorcery :: Acenda as três chamas nos telhados para abrir as barreiras.
+E Greyoll e Greyoll's Roar :: Fort Faroth. O encanto lendário custa três Dragon Hearts na Cathedral of Dragon Communion.
+E Ruins Greatsword :: Misbegotten Warrior e Crucible Knight no Redmane Castle, quando o festival não está ativo.
+Q! Blaidd em Siofra River :: Fale com ele no mirante de Siofra; Seluvis dá a carta para Sellen.
+Q! Alexander em Gael Tunnel :: Do lado leste, tente a porta e fale com ele.
+Q! Festival com Blaidd, Alexander e Jerren :: Fale com todos no castelo antes da luta e de novo na praia depois.
+Q! Millicent e Gowry :: Pegue a agulha com Commander O'Neil no Swamp of Aeonia, leve a Gowry e aplique em Millicent na Church of the Plague.
+Q! Gurranq, Beast Clergyman :: Bestial Sanctum. São nove Deathroots. Ele fica hostil uma vez: acalme e continue.
+Q! Sellen, Lusat e Jerren :: Depois de Azur, em Gelmir, ache Lusat em Sellia Hideaway. Com Radahn morto, siga até Witchbane Ruins e escolha um lado na academia. Dá Stars of Ruin.
+B Commander O'Neil :: Heart of Aeonia.
+B Decaying Ekzykes :: Caelid Highway South.
+B Ancestor Spirit :: Hallowhorn Grounds, Siofra. Acenda oito piras.
+B Dragonkin Soldier :: Siofra River.
+B Night's Cavalry (2) :: Caelid e Dragonbarrow, à noite.
+B Death Rite Bird de Caelid :: Sul de Aeonia, à noite.
+B Bell Bearing Hunter de Dragonbarrow :: Isolated Merchant's Shack, à noite.
+B Black Blade Kindred :: Porta do Bestial Sanctum.
+B Flying Dragon Greyll :: Farum Greatbridge.
+B Godskin Apostle :: Subsolo da Divine Tower of Caelid.
+B Putrid Avatars :: Minor Erdtrees de Caelid e Dragonbarrow.
+B Nox Swordstress e Nox Monk :: Sellia.
+B Battlemage Hugues :: Sellia Evergaol.
+B Magma Wyrm :: Gael Tunnel.
+B Fallingstar Beast :: Sellia Crystal Tunnel.
+B Frenzied Duelist :: Gaol Cave.
+B Cleanrot Knights :: Abandoned Cave.
+B Beastman duo :: Dragonbarrow Cave.
+B Putrid Crystalian Trio :: Sellia Hideaway.
+B Cemetery Shade de Caelid :: Caelid Catacombs.
+B Erdtree Burial Watchdog duo :: Minor Erdtree Catacombs.
+B Putrid Tree Spirit :: War-Dead Catacombs. Dá Redmane Knight Ogha, lendária.
+`],
+['subterraneo','Nokron, Nokstella e Deeproot','Nível 70 a 90, depois do Radahn','Entregar a Fingerslayer Blade encerra a quest do Seluvis. Compre as marionetes e o Magic Scorpion Charm antes.',`
+M Entrar em Nokron :: Pela cratera aberta em Mistwood depois do Radahn.
+E Mimic Tear :: Night's Sacred Ground. Spirit Ash lendária.
+E Mapas de Ainsel, Lake of Rot e Deeproot :: Um em cada área.
+E Moon of Nokstella :: Baú sob o grande trono de Nokstella. Talismã lendário.
+E Elden Stars :: Deeproot Depths, perto da Great Waterfall Crest.
+E Ranni's Dark Moon :: Chelona's Rise, no Moonlight Altar. Quebra-cabeça de três tartarugas.
+Q! Ranni, Fingerslayer Blade :: Baú em Night's Sacred Ground. Entregue e receba a Carian Inverted Statue.
+Q! Ranni, Cursemark of Death :: Inverta o Carian Study Hall e suba até a Divine Tower of Liurnia. A marca também serve à Fia.
+Q! Ranni em miniatura :: Portal em Renna's Rise até Ainsel. Fale com a boneca na graça várias vezes e derrote a Baleful Shadow.
+Q! Ranni, Dark Moon Ring :: Use a Discarded Palace Key no baú perto da Rennala.
+Q! Ranni no Moonlight Altar :: Atravesse Lake of Rot, vença Astel e coloque o anel. Dá a Dark Moon Greatsword e abre o final Age of the Stars.
+Q! Blaidd e Iji, desfecho :: Volte a Ranni's Rise e à estrada do Iji.
+Q! Irmão do D :: Depois que D morrer na Roundtable, leve o Twinned Set dele ao irmão, perto do Siofra Aqueduct. Ele aparece depois em Deeproot.
+Q! Fia, Lichdragon Fortissax :: Prince of Death's Throne. Vença os Fia's Champions, dê a Cursemark, durma e entre no sonho. Dá a Mending Rune of the Death-Prince.
+B Mimic Tear, o chefe :: Nokron. Entre sem equipamento para facilitar.
+B Regal Ancestor Spirit :: Nokron, Hallowhorn Grounds. Acenda seis piras.
+B Valiant Gargoyles :: Siofra Aqueduct. O caixão leva a Deeproot.
+B Dragonkin Soldier of Nokstella :: Ainsel River.
+B Dragonkin Soldier do Lake of Rot :: Dentro do lago.
+B Astel, Naturalborn of the Void :: Grand Cloister.
+B Crucible Knight Siluria :: Deeproot Depths.
+B Glintstone Dragon Adula, luta final :: Moonlight Altar.
+B Alecto, Black Knife Ringleader :: Ringleader's Evergaol. Dá Black Knife Tiche, lendária.
+`],
+['altus','Altus Plateau e Mt. Gelmir','Nível 75 a 100, arma +12 a +16','Matar o Rykard encerra os contratos do Volcano Manor. O último alvo, Juno Hoslow, fica nas Mountaintops: deixe Rykard para depois da fase 9 se quiser tudo.',`
+M Grand Lift of Dectus :: Com as duas metades do medalhão, ou pela Ruin-Strewn Precipice.
+M! Rykard, Lord of Blasphemy :: Audience Pathway. Pegue a Serpent-Hunter na arena. Leia o aviso acima antes.
+E Mapas de Altus e Mt. Gelmir :: Estrada depois do elevador e subida de Gelmir.
+E Comet Azur :: Primeval Sorcerer Azur, acima do Hermit Village. Feitiço lendário.
+E Marais Executioner's Sword :: Elemer of the Briar, no Shaded Castle. Arma lendária.
+E Godfrey Icon :: Godefroy the Grafted, Golden Lineage Evergaol. Talismã lendário.
+E Ancient Dragon Knight Kristoff :: Sainted Hero's Grave. Spirit Ash lendária.
+Q! Volcano Manor, três contratos :: Old Knight Istvan em Limgrave, Rileigh the Idle em Altus e Juno Hoslow nas Mountaintops.
+Q! Bernahl, contrato em dupla :: Vargram e Wilhelm, no Fortified Manor de Leyndell. Compre também as Ashes of War dele.
+Q! Patches, contrato do Tragoth :: Great Horned Tragoth, na Ruin-Strewn Precipice.
+Q! Rya é Zorayas :: Vença o Godskin Noble, pegue o Serpent's Amnion e entregue a ela. Não dar a ela o Tonic of Forgetfulness preserva a memória dela.
+Q! Tanith, depois do Rykard :: Volte à arena.
+Q! Diallos, de Volcano Manor a Jarburg :: Converse até o fim. Depois ele aparece com Jar Bairn.
+Q! Alexander na lava :: Seethewater, perto do Fort Laiedd. Depois fica disponível para o Fire Giant.
+Q! Millicent, prótese :: Fale no Erdtree-Gazing Hill, pegue a Valkyrie's Prosthesis no Shaded Castle e entregue. Depois ela vai a Dominula.
+Q! Corhyn e Goldmask :: Corhyn na estrada, Goldmask numa ponte quebrada ao norte. Avise Corhyn.
+Q! Yura e Eleonora :: Second Church of Marika. Dá a Eleonora's Poleblade.
+B Godskin Noble :: Temple of Eiglay, Volcano Manor.
+B Godskin Apostle de Dominula :: Windmill Village.
+B Full-Grown Fallingstar Beast :: Topo de Mt. Gelmir.
+B Fallingstar Beast de Altus :: Cratera no sul de Altus.
+B Ancient Dragon Lansseax :: Duas aparições em Altus.
+B Magma Wyrm de Gelmir :: Lago de lava perto do Fort Laiedd.
+B Ulcerated Tree Spirit de Gelmir :: Minor Erdtree.
+B Demi-Human Queens Gilika, Maggie e Margot :: Lux Ruins, Hermit Village e Volcano Cave.
+B Abductor Virgins :: Subterranean Inquisition Chamber.
+B Red Wolf of the Champion :: Gelmir Hero's Grave.
+B Erdtree Burial Watchdog de Altus :: Wyndham Catacombs.
+B Kindred of Rot :: Seethewater Cave.
+B Tibia Mariner de Altus :: Wyndham Ruins.
+B Night's Cavalry de Altus :: Estrada principal, à noite.
+B Wormface :: Minor Erdtree de Altus.
+B Black Knife Assassins de Altus :: Sainted Hero's Grave e Sage's Cave.
+B Necromancer Garris :: Sage's Cave.
+B Stonedigger Troll de Altus :: Old Altus Tunnel.
+B Crystalian duo :: Altus Tunnel.
+B Omenkiller e Miranda :: Perfumer's Grotto.
+B Perfumer Tricia e Misbegotten Warrior :: Unsightly Catacombs.
+B Sanguine Noble :: Writheblood Ruins.
+B Tree Sentinel duo :: Escadaria para Leyndell.
+`],
+['leyndell','Leyndell e Shunning-Grounds','Nível 90 a 115, arma +16 a +19','Esta cidade muda para sempre depois do Maliketh, na fase 11. Limpe tudo agora.',`
+M Draconic Tree Sentinel :: Portão da capital.
+M Godfrey, Golden Shade :: Perto do Erdtree Sanctuary.
+M Morgott, the Omen King :: Libera Forbidden Lands e a runa dele.
+M Ativar runas nas Divine Towers :: Radahn em Caelid, Rykard em West Altus, Morgott e Mohg em East Altus.
+E! Bolt of Gransax :: Na lança gigante, perto da graça East Capital Rampart. É a única arma lendária que se perde.
+E! Sanctified Whetblade :: Fortified Manor.
+E! Gravel Stone Seal :: Cavaleiro com lança de raio na capital.
+E! Armaduras e itens únicos da capital :: Confira antes de queimar a Erdtree e, de novo, antes do Maliketh.
+E Mapa de Leyndell :: Entrada da capital.
+Q! Goldmask, enigma do Radagon :: Com 37 de INT, use Law of Regression na mensagem “Regression alone reveals secrets” e conte ao Goldmask.
+Q! Dung Eater :: Pegue a Sewer-Gaol Key com ele na Roundtable e liberte-o no esgoto. Reúna cinco Seedbed Curses. Vale para o final Blessing of Despair.
+Q! Boggart no fosso :: Avise sobre o Dung Eater e vá embora, depois volte.
+Q! Nepheli, Kenneth e Gostoc :: Depois do Morgott, veja a sala do trono em Stormveil. Gostoc passa a vender uma Ancient Dragon Smithing Stone.
+Q! Boc na capital :: Perto da East Capital Rampart. Use o Prattling Pate “You're beautiful” em vez de dar uma Larval Tear.
+Q! Hyetta e a Frenzied Flame :: Fim dos Shunning-Grounds, atrás de Mohg. Só se quiser o final Lord of Frenzied Flame. Quem está com a Millicent pode reverter com a Miquella's Needle.
+Q! Bernahl no Fortified Manor :: Invasão do contrato em dupla.
+B Mohg, the Omen :: Cathedral of the Forsaken.
+B Esgar, Priest of Blood :: Leyndell Catacombs.
+B Fell Twins :: Divine Tower of East Altus.
+B Crucible Knight duo :: Auriza Hero's Grave.
+B Grave Warden Duelist de Leyndell :: Auriza Side Tomb.
+B Onyx Lord de Leyndell :: Sealed Tunnel.
+B Bell Bearing Hunter de Leyndell :: Hermit Merchant's Shack, à noite.
+B Deathbird de Leyndell :: Minor Erdtree dos arredores, à noite.
+`],
+['mountaintops','Mountaintops of the Giants','Nível 110 a 130, arma +19 a +22','Usar a Forge of the Giants queima a Erdtree e leva a Farum Azula. Faça antes Latenna, Goldmask, Corhyn e os contratos.',`
+M Grand Lift of Rold :: Pelas Forbidden Lands.
+M Fire Giant :: Invoque Alexander se a quest dele estiver em dia.
+M! Forge of the Giants :: Fale com a Melina para seguir. Com a Frenzied Flame, você queima sozinho e ela sobrevive.
+E Mapas de Mountaintops West e East :: Estrada das Zamor Ruins e lado leste.
+E! Metade esquerda do Haligtree Medallion :: Castle Sol. Recrute a Latenna antes.
+E Eclipse Shotel :: Church of the Eclipse, Castle Sol. Arma lendária.
+E Founding Rain of Stars :: Heretical Rise, por uma ponte invisível.
+Q! Shabriri :: Zamor Ruins, no corpo do Yura.
+Q! Millicent em Ancient Snow Valley Ruins :: Fale antes de seguir ao Haligtree.
+Q! Goldmask e Corhyn no Stargazer's Ruins :: Fale com os dois.
+Q! Juno Hoslow :: Terceiro contrato do Volcano Manor. Depois disso, Rykard está liberado.
+B Commander Niall :: Castle Sol.
+B Black Blade Kindred das Forbidden Lands :: Antes do elevador.
+B Night's Cavalry das Forbidden Lands :: À noite.
+B Borealis, the Freezing Fog :: Freezing Lake.
+B Roundtable Knight Vyke :: Lord Contender's Evergaol.
+B Erdtree Avatar das Mountaintops :: Minor Erdtree.
+B Death Rite Bird das Mountaintops :: Leste do Castle Sol, à noite.
+B Ancient Hero of Zamor :: Giant-Conquering Hero's Grave.
+B Ulcerated Tree Spirit das Mountaintops :: Giants' Mountaintop Catacombs.
+B Godskin Apostle e Noble :: Spiritcaller Cave.
+`],
+['haligtree','Snowfield, Haligtree e Mohgwyn','Nível 125 a 155, arma +22 a +25','Vença os três Nameless White Masks do pântano antes do Mohg, ou o War Surgeon Set se perde.',`
+M Mohg, Lord of Blood :: Opcional no jogo base, obrigatório para entrar na DLC.
+M Malenia, Blade of Miquella :: O chefe mais difícil do jogo base.
+E Consecrated Snowfield :: Mostre o Haligtree Secret Medallion no Grand Lift of Rold.
+E Mapas de Consecrated Snowfield e Mohgwyn :: Snowfield no começo da área; Mohgwyn no palácio.
+E Ordina, Liturgical Town :: Acenda as quatro velas dentro do Evergaol para abrir o Haligtree.
+E Golden Order Greatsword :: Misbegotten Crusader, Cave of the Forlorn. Arma lendária.
+E Cleanrot Knight Finlay :: Elphael. Spirit Ash lendária.
+E Marika's Soreseal :: Elphael, com Stonesword Key. Talismã lendário.
+E Dragoncrest Greatshield Talisman :: Elphael, perto do Drainage Channel. Talismã lendário.
+Q! Latenna no Apostate Derelict :: Invoque-a ao lado da estátua. Dá Somber Ancient Dragon Smithing Stone.
+Q! Millicent, desfecho :: Vença o Ulcerated Tree Spirit do Drainage Channel e escolha ajudar ou trair. Ajudar rende a Unalloyed Gold Needle.
+Q! Miquella's Needle :: Coloque a agulha na flor da arena da Malenia.
+Q Varré em Mohgwyn :: Invada pelo sinal vermelho perto da subida do palácio.
+Q! Nameless White Masks (3) :: Pântano de sangue de Mohgwyn.
+B Loretta, Knight of the Haligtree :: Haligtree.
+B Great Wyrm Theodorix :: Rio congelado.
+B Night's Cavalry duo :: Snowfield, à noite.
+B Death Rite Bird do Snowfield :: Perto de Ordina, à noite.
+B Putrid Avatar do Snowfield :: Minor Erdtree.
+B Astel, Stars of Darkness :: Yelough Anix Tunnel.
+B Putrid Grave Warden Duelist :: Consecrated Snowfield Catacombs.
+B Stray Mimic Tear :: Hidden Path to the Haligtree.
+`],
+['farum','Crumbling Farum Azula','Nível 125 a 150, arma +23 a +25','Maliketh é o maior ponto sem volta: Leyndell vira Ashen Capital. Confira a fase 8 inteira antes.',`
+M Godskin Duo :: Dragon Temple.
+M! Maliketh, the Black Blade :: Só depois de limpar Leyndell.
+E Old Lord's Talisman :: Talismã lendário.
+E Ancient Dragon Smithing Stones :: Várias na área. Guarde para as armas finais.
+Q! Alexander, duelo final :: Perto da graça Dragon Temple Lift. Dá o Shard of Alexander. Leve as tripas dele ao Jar Bairn.
+Q! Recusant Bernahl :: Invade antes da Beside the Great Bridge. Dá o Devourer's Scepter, lendário.
+Q Cancelar a Frenzied Flame :: Use a Miquella's Needle na arena do Placidusax.
+B Dragonlord Placidusax :: Deite no vazio do lado da graça Beside the Great Bridge.
+B Draconic Tree Sentinel de Farum :: Caminho para Maliketh.
+`],
+['cinzas','Ashen Capital e finais','Nível 130 a 160, arma no máximo','Faça a DLC e copie o save antes de escolher o final. Aceitar o Journey 2 reinicia o mundo.',`
+M Sir Gideon Ofnir :: Erdtree Sanctuary.
+M Godfrey e Hoarah Loux :: Elden Throne.
+M Radagon e Elden Beast :: Na sequência, sem descanso.
+E Erdtree's Favor +2 :: Árvore morta com três Ulcerated Tree Spirits. Talismã lendário.
+Q! Goldmask, Mending Rune of Perfect Order :: No corpo dele, na Ashen Capital. Corhyn está perto.
+Q Hewg e Roderika, últimas falas :: Roundtable Hold em chamas.
+Q Final Age of Fracture :: Padrão: toque a Fractured Marika.
+Q! Final Age of the Duskborn :: Mending Rune da Fia.
+Q! Final Age of Order :: Mending Rune do Goldmask.
+Q! Final Blessing of Despair :: Mending Rune do Dung Eater.
+Q! Final Age of the Stars :: Sinal da Ranni. Tem troféu.
+Q! Final Lord of Frenzied Flame :: Three Fingers. Bloqueia os outros até usar a agulha. Tem troféu.
+`],
+['limpeza','Limpeza de 100%','Pode ser feita antes do NG+','',`
+E 9 Legendary Armaments :: Bolt of Gransax, Dark Moon, Devourer's Scepter, Eclipse Shotel, Golden Order, Grafted Blade, Marais, Ruins e Night and Flame.
+E 6 Legendary Ashen Remains :: Lhutel, Tiche, Ogha, Mimic Tear, Kristoff e Finlay.
+E 7 Legendary Sorceries e Incantations :: Flame of the Fell God, Greyoll's Roar, Elden Stars, Founding Rain, Ranni's Dark Moon, Comet Azur e Stars of Ruin.
+E 8 Legendary Talismans :: Radagon Icon, Radagon's Soreseal, Godfrey Icon, Moon of Nokstella, Dragoncrest Greatshield, Marika's Soreseal, Old Lord's e Erdtree's Favor +2.
+E 14 frascos (30 Golden Seeds) :: Árvores douradas nas estradas e espíritos de Ulcerated Tree Spirit.
+E Frascos em +12 (12 Sacred Tears) :: Igrejas de cada região.
+E 8 Memory Stones :: Torres, chefes e Twin Maiden Husks.
+E 3 Talisman Pouches :: Margit, duas Great Runes com a Enia e Godfrey Golden Shade.
+E 7 Great Runes :: Godrick, Radahn, Morgott, Rykard, Mohg, Malenia e Great Rune of the Unborn.
+E 15 Remembrances :: Duplique as que quiser nos Walking Mausoleums.
+E Quadros do pintor :: Ache o ponto de vista de cada um e fale com o fantasma.
+E Bell Bearings de mineiro e de glovewort :: Entregue às Twin Maiden Husks para comprar melhorias sem limite.
+E Whetblades :: Iron, Glintstone, Red-Hot, Sanctified e Black.
+E Todas as catacumbas, cavernas, túneis e Hero's Graves :: Use a busca desta página por região.
+E Coliseus :: Limgrave, Caelid e Leyndell. Modos PvP opcionais.
+E Troféu Elden Ring :: Some os finais Elden Lord, Age of the Stars e Lord of Frenzied Flame, chefes e lendários.
+`]]},
+{id:'sote',name:'Shadow of the Erdtree',intro:'Sete fases no Realm of Shadow. O dano aqui depende dos Scadutree Fragments, então explore antes de cada chefe. A DLC não tem troféus próprios.',ph:[
+['d-gravesite','Gravesite Plain','Entre com nível 120 a 150','Fale com todos os seguidores de Miquella antes de se aproximar de Shadow Keep. O encanto se quebra ali e as quests avançam.',`
+M Entrar no Realm of Shadow :: Vença Radahn e Mohg no jogo base, fale com Leda em Mohgwyn e toque o braço no casulo.
+E Mapa de Gravesite Plain :: Estrada, logo no começo.
+E Primeiros Scadutree Fragments :: Estátuas de Marika, igrejas e cruzes de Miquella. Use na graça.
+E Primeiras Revered Spirit Ashes :: Fortalecem espíritos e Torrent.
+E Forges antigas :: Ruined Forge Lava Intake e as outras rendem armas de arremesso.
+Q! Seguidores no Three-Path Cross :: Fale com Ansbach e Freyja, e com o Hornsent na região.
+Q! Moore :: Main Gate Cross, porta de Belurat. Entregue ou compre os cookbooks e esgote o diálogo.
+Q! Thiollier :: Pillar Path Cross. Compre a Thiollier's Concoction.
+Q! Igon, primeiro encontro :: Caído na estrada para Jagged Peak.
+Q! Dryleaf Dane, Monk's Missive :: Leia a carta e use o gesto May the Best Win diante dele nas Moorth Ruins, na fase 4.
+B Blackgaol Knight :: Western Nameless Mausoleum.
+B Ghostflame Dragon :: Gravesite Plain.
+B Demi-Human Swordmaster Onze :: Belurat Gaol.
+B Chief Bloodfiend :: Rivermouth Cave.
+B Death Knight de Fog Rift :: Fog Rift Catacombs.
+`],
+['d-belurat','Belurat, Tower Settlement','Bênção Scadutree 3 a 5','A Hornsent Grandam precisa ser resolvida antes de Messmer.',`
+M Divine Beast Dancing Lion :: Dá uma Remembrance e a Divine Beast Head.
+E Scadutree Fragments de Belurat :: Dentro da cidade.
+Q! Hornsent Grandam :: Com a Storeroom Key, fale com ela. Volte usando a Divine Beast Head.
+Q! Fire Knight Queelign, primeira invasão :: Belurat. A segunda é na Church of the Crusade. Depois ele está em Shadow Keep.
+`],
+['d-sul','Castle Ensis, Cerulean Coast e Jagged Peak','Bênção Scadutree 5 a 10','Fale com a Dragon Communion Priestess e faça a quest do Igon antes de matar Bayle.',`
+M Rellana, Twin Moon Knight :: Castle Ensis. Leda pode ser invocada enquanto o encanto não se quebra.
+E Mapa de Southern Shore :: Cerulean Coast.
+E Charo's Hidden Grave :: Campo de flores vermelhas perto da costa.
+Q! St. Trina e Thiollier :: Vença o Putrescent Knight, beba o néctar repetidas vezes, morrendo a cada vez, e conte a Thiollier. Ele invade perto do fim.
+Q! Moore e a St. Trina :: Fale com Moore antes de avançar muito com Thiollier.
+Q! Igon na Jagged Peak :: Fale outra vez, receba o Igon's Furled Finger e invoque-o contra Bayle.
+Q! Dragon Communion Priestess :: Grand Altar of Dragon Communion. Dar a Thiollier's Concoction muda a recompensa.
+B Putrescent Knight :: Stone Coffin Fissure.
+B Bayle the Dread :: Topo da Jagged Peak.
+B Ancient Dragon Senessax :: Jagged Peak.
+B Jagged Peak Drakes :: Um na subida, uma dupla mais acima.
+B Ancient Dragon-Man :: Dragon's Pit.
+B Ghostflame Dragon da Cerulean Coast :: Praia.
+B Demi-Human Queen Marigga :: Cerulean Coast.
+B Dancer of Ranah :: Southern Nameless Mausoleum.
+B Death Rite Bird do Charo's :: Charo's Hidden Grave.
+B Lamenter :: Lamenter's Gaol.
+`],
+['d-altus','Scadu Altus e Abyssal Woods','Bênção Scadutree 8 a 13','Depois que o encanto se quebra, volte ao Highroad Cross e fale com Leda e Hornsent antes de entrar em Shadow Keep.',`
+E Mapa de Scadu Altus :: Estrada perto do Highroad Cross.
+E Mapa de Abyssal Woods :: Caminho para Midra. O Torrent não entra na floresta.
+Q! Leda, a escolha :: Com o encanto quebrado, ela pergunta de quem suspeitar.
+Q! Dryleaf Dane, duelo :: Moorth Ruins. Dá as Dryleaf Arts.
+Q Count Ymir, primeiro sino :: Cathedral of Manus Metyr. Toque o sino de Finger Ruins of Rhia, perto da costa sul.
+Q Count Ymir, segundo sino :: Finger Ruins of Dheo, no Hinterland.
+Q Count Ymir, Metyr :: Desça pelo trono da catedral, vença Metyr e volte para enfrentar Ymir.
+Q! Swordhand of Night Jolan :: Fale a cada passo do Ymir. A Iris escolhida muda o desfecho.
+B Metyr, Mother of Fingers :: Finger Ruins of Miyr. Tem Remembrance.
+B Midra, Lord of Frenzied Flame :: Midra's Manse. Tem Remembrance.
+B Jori, Elder Inquisitor :: Darklight Catacombs, caminho para Abyssal Woods.
+B Ralva the Great Red Bear :: Scadu Altus.
+B Black Knight Garrew :: Fog Rift Fort.
+B Black Knight Edredd :: Fort of Reprimand.
+B Curseblade Labirith :: Bonny Gaol.
+B Rakshasa :: Eastern Nameless Mausoleum.
+B Ghostflame Dragon de Scadu Altus :: Moorth Highway.
+`],
+['d-keep','Shadow Keep e Scaduview','Bênção Scadutree 12 a 16','Matar Messmer encerra as quests do Hornsent e da Grandam. Use antes os sinais de invocação no pátio.',`
+M Golden Hippopotamus :: Portão principal.
+M Messmer the Impaler :: Invoque o Hornsent se a quest dele estiver ativa. Dá o Messmer's Kindling.
+E Specimen Storehouse completa :: Vários fragmentos e atalhos entre os andares.
+E Church District :: Drene a água para alcançar os níveis baixos e a saída ao Scadutree.
+Q! Leda contra Hornsent :: Sinais no Shadow Keep. Escolha um lado; isso muda os aliados no fim.
+Q! Sir Ansbach, Secret Rite Scroll :: Fale com ele no primeiro andar da Storehouse e com Freyja no sétimo. Não entregue o pergaminho antes da carta dele para Freyja.
+Q! Redmane Freyja, a carta :: Entregue a carta do Ansbach. Sem isso ela não aparece em Enir-Ilim.
+Q! Leda contra Ansbach :: Novos sinais na Storehouse, conforme sua escolha.
+Q Fire Knight Queelign, desfecho :: Cela no Church District, com a Prayer Room Key. Só dá para entregar uma Iris.
+B Commander Gaius :: Scaduview. Tem Remembrance.
+B Scadutree Avatar :: Base da Scadutree. Tem Remembrance.
+B Tree Sentinels do Hinterland :: Hinterland, depois da passagem escondida em Shadow Keep. Lute montado no Torrent.
+`],
+['d-rauh','Rauh e Church of the Bud','Bênção Scadutree 14 a 18','Queimar a Sealing Tree encerra Leda, Ansbach, Freyja, Moore, Thiollier, St. Trina e Dane. Termine tudo antes.',`
+M Romina, Saint of the Bud :: Church of the Bud.
+M! Queimar a Sealing Tree :: Só com a invasão do Thiollier e o último néctar da St. Trina resolvidos.
+E Mapa de Rauh Ruins :: Ancient Ruins of Rauh.
+E Viridian Hidden Path e ruínas altas :: Fragmentos e talismãs.
+B Divine Beast Dancing Lion de Rauh :: Ancient Ruins of Rauh.
+B Rugalea the Great Red Bear :: Rauh Base.
+B Red Bear :: Northern Nameless Mausoleum.
+B Death Knight de Scorpion River :: Scorpion River Catacombs.
+`],
+['d-enir','Enir-Ilim e 100% da DLC','Bênção Scadutree 18 a 20','',`
+M Needle Knight Leda e aliados :: Os inimigos e ajudantes dependem das suas escolhas.
+M Promised Consort Radahn :: Ansbach e Thiollier podem ser invocados se as quests terminaram.
+E 50 Scadutree Fragments :: Bênção no nível 20.
+E 25 Revered Spirit Ashes :: Bênção no nível 10.
+E 10 Remembrances da DLC :: Lion, Rellana, Putrescent Knight, Gaius, Scadutree Avatar, Midra, Metyr, Messmer, Romina e Radahn. O coração do Bayle conta à parte.
+E 5 mapas da DLC :: Gravesite, Scadu Altus, Southern Shore, Rauh e Abyssal.
+E Quadros da DLC :: Ache o ponto de vista de cada um.
+E Oito tipos novos de arma :: Hand-to-hand, perfume, thrusting shield, throwing blade, backhand blade, light greatsword, great katana e beast claw.
+Q Falas finais dos sobreviventes :: Volte aos locais de cada NPC.
+`]]},
+{id:'pack',name:'Tarnished Pack',intro:'Conteúdo lançado em 28/08/2026. Já vem na Tarnished Edition do Switch 2; em PS4, PS5, Xbox e PC é uma DLC à parte. Encaixe cada item na fase indicada do jogo base.',ph:[
+['t-inicio','Começo e Liurnia','Fases 1 a 4 do jogo base','',`
+M Criar um Heavy Knight ou Idus Knight :: As duas classes novas. O equipamento delas também existe no mundo.
+E Hefty Scimitar :: Nomadic Merchant ao norte de Fort Haight West, Limgrave.
+E Steel Armor Set :: Isolated Merchant's Shack, Weeping Peninsula.
+E Reverse-Bladed Sword :: Twin Maiden Husks, Roundtable Hold.
+E Traje Tree Sentinel para o Torrent :: Baú no corredor à direita do trono do Godrick, Stormveil.
+E Idus Sword :: Corpo sob uma árvore a noroeste da graça Liurnia Lake Shore.
+E Silver Grooved Set e Shield :: Nomadic Merchant ao norte da Bellum Church.
+E Traje Silver of Caria para o Torrent :: Baú no andar de baixo de Ranni's Rise.
+`],
+['t-meio','Caelid e Altus','Fases 5 a 7 do jogo base','',`
+E Reed Great Katana :: Corpo no monte ao norte do Fort Faroth.
+E Ritual Thrusting Shield :: Caelid Colosseum, atrás do Great Jar.
+E Traje Funereal Night para o Torrent :: Altus, perto do memorial da Night's Cavalry, a sudeste do Hermit Merchant's Shack.
+B Knight Leontiel :: Depois do Radahn, volte à arena em Wailing Dunes e siga para as ruínas ao norte. Dá o Leontiel's Greatsword e a armadura.
+`],
+['t-capital','Leyndell','Fase 8 do jogo base','Some quando a capital vira Ashen Capital.',`
+B! Noble Broken Mask :: Use Law of Regression na mensagem diante da estátua de Radagon. Dá o Golden Order Flail e o Golden Order Set. Pode não aparecer se o segredo já foi revelado nesse save antes da atualização.
+`]]},
+{id:'ng',name:'NG+',intro:'O que muda ao recomeçar com o mesmo personagem.',ph:[
+['n-antes','Antes de aceitar o Journey 2','Na mesa da Roundtable Hold ou após os créditos','Recusar depois dos créditos não perde nada. Dá para começar mais tarde.',`
+E Fechar DLC, Remembrances e compras :: O mundo, as quests e as graças reiniciam.
+E Usar Walking Mausoleums :: Duplique Remembrances antes.
+E Copiar o save :: Permite ver outros finais sem jogar tudo de novo, onde a plataforma deixa.
+`],
+['n-durante','Durante o NG+','Do Journey 2 ao 8','',`
+M Rota rápida até o final :: Duas Great Runes, Leyndell, Fire Giant, Maliketh e Elden Throne.
+E Talismãs +1 e +2 exclusivos do NG+ :: Algumas versões só aparecem no segundo e no terceiro ciclo.
+E Segunda cópia de armas e Remembrances :: Pegue as opções que recusou antes.
+Q Finais que faltam :: Marque na fase 12 do jogo base.
+Q Outros lados das quests :: Jerren em vez de Sellen, trair Millicent, outra escolha com Leda, final diferente da Rya.
+M Journey 8 :: A dificuldade para de subir neste ponto.
+`]]},
+{id:'night',name:'Nightreign',intro:'Jogo separado: partidas de três dias, sozinho, em dupla ou em trio. Não continua o save do Elden Ring.',ph:[
+['r-inicio','Primeira noite','Expedição Tricephalos','',`
+M Tutorial e Roundtable Hold :: Fale com todos e treine no pátio.
+M Tricephalos: Gladius, Beast of Night :: Libera as outras expedições.
+Q Liberar Duchess :: Leve o Old Pocketwatch à figura encapuzada na Roundtable Hold.
+Q Liberar Revenant :: Investigue a aparição na Roundtable Hold e derrote o Night Idol.
+E Primeiras Relics e um Vessel :: Small Jar Bazaar.
+`],
+['r-lords','Os Nightlords','Em qualquer ordem depois de Gladius','',`
+M Gaping Jaw: Adel, Baron of Night
+M Sentient Pest: Gnoster, Wisdom of Night
+M Augur: Maris, Fathom of Night
+M Equilibrious Beast: Libra, Creature of Night
+M Darkdrift Knight: Fulghor, Champion of Nightglow
+M Fissure in the Fog: Caligo, Miasma of Night
+M Night Aspect: Heolstor the Nightlord :: Abre depois de quatro Nightlords. Conclui a história.
+E Shifting Earth :: Crater, Mountaintop, Rotted Woods e Noklateo. Cada um dá uma vantagem própria.
+`],
+['r-rem','Remembrances dos personagens','Histórias pessoais, com Relics e trajes','',`
+Q Wylder
+Q Guardian
+Q Ironeye
+Q Duchess
+Q Raider
+Q Revenant
+Q Recluse
+Q Executor
+`],
+['r-dlc','The Forsaken Hollows','DLC lançada em 04/12/2025','',`
+M Balancers :: Volte à capela depois de vencer mais um Nightlord além de Gladius.
+M Dreglord :: Abre depois dos Balancers.
+Q Liberar Scholar e Undertaker :: Com a DLC e depois de Tricephalos: Small Jar Bazaar, capela e a luta simulada.
+Q Remembrance do Scholar
+Q Remembrance da Undertaker
+E The Great Hollow :: Novo Shifting Earth.
+`],
+['r-fim','Pós-jogo','Para quem quer tudo','',`
+B Everdark Sovereigns :: Versões mais fortes dos Nightlords.
+E Deep of Night :: Modo de dificuldade crescente.
+E Todos os Nightlords com todos os personagens
+E Todos os trajes :: Inclui os que usam moeda dos Everdark Sovereigns.
+E Vencer uma expedição sozinho
+`]]}
+];
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T={M:'História principal',Q:'Quests de NPC',B:'Chefes opcionais',E:'Exploração e itens'};
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),slug=s=>norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const V=DATA.map(v=>({...v,ph:v.ph.map(([id,name,meta,warn,body])=>({id,name,meta,warn,it:body.trim().split('\n').map(l=>{
+  const m=l.match(/^([MQBE])(!?) (.+?)(?: :: (.+))?$/);if(!m)throw Error(l);
+  return{k:id+'.'+slug(m[3]),t:m[1],x:!!m[2],a:m[3],b:m[4]||'',s:norm(m[3]+' '+(m[4]||'')+' '+name)}})}))}));
+const ALL=V.flatMap(v=>v.ph.flatMap(p=>p.it)),KEY='er-check-v1';
+let S={},ui={v:'base',f:'',hide:false,open:{}};
+try{S=JSON.parse(localStorage.getItem(KEY))||{};Object.assign(ui,JSON.parse(localStorage.getItem(KEY+'-ui'))||{})}catch(e){}
+if(!V.some(v=>v.id===ui.v))ui.v='base';
+const on=k=>!!(S[k]&&S[k][0]),done=a=>a.filter(i=>on(i.k)).length;
+let ref=null,ready=false,busy=false,dirty=false;
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
+const saveUi=()=>{try{localStorage.setItem(KEY+'-ui',JSON.stringify(ui))}catch(e){}};
+async function push(){dirty=true;if(!ref||!ready||busy)return;busy=true;while(dirty){dirty=false;try{await ref.set({s:JSON.stringify(S)});where(1)}catch(e){where(0);break}}busy=false}
+const merge=o=>{let c=0;for(const k in o){const n=o[k];if(Array.isArray(n)&&(!S[k]||n[1]>S[k][1])){S[k]=[n[0]?1:0,+n[1]||0];c++}}return c};
+const where=c=>$('where').textContent=c?'Salvo na sua conta do Claude: abre igual no celular e no computador. Só você vê suas marcações.':'Salvo neste navegador. Para levar a outro aparelho, copie o código e carregue lá.';
+function put(k,v){S[k]=[v?1:0,Date.now()];local();push()}
+const cur=()=>V.find(v=>v.id===ui.v);
+function head(){
+  const v=cur(),its=v.ph.flatMap(p=>p.it),d=done(its),P=Math.floor(d/its.length*100);
+  $('pct').textContent=P+'%';$('count').textContent=`${d} de ${its.length} em ${v.name}`;
+  let nx;for(const p of v.ph){const i=p.it.find(i=>!on(i.k));if(i){nx=[p,i];break}}
+  $('next').innerHTML=nx?`Próximo passo em ${esc(nx[0].name)}<b>${esc(nx[1].a)}</b>`:'<b>Tudo marcado nesta versão</b>';
+  $('next').onclick=()=>nx&&go(nx[0].id,nx[1].k);
+  tree(v);
+}
+function tree(v){
+  const N=v.ph.length,cx=220,by=236,pts=v.ph.map((p,i)=>{
+    const two=N>7,inner=two&&i%2,a=Math.PI*(1.04-(N>1?i/(N-1):.5)*1.08),r=inner?104:172;
+    return[cx+Math.cos(a)*r*1.08,212-Math.sin(a)*r*.98,p]});
+  $('tree').innerHTML=`<defs><radialGradient id="gl"><stop offset="0" stop-color="#f0c64a" stop-opacity=".42"/><stop offset="1" stop-color="#f0c64a" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="220" cy="140" rx="220" ry="150" fill="url(#gl)"/>
+  <path d="M0 262q70-34 140-14t130-6 170 8v70H0z" fill="#214b3c"/>
+  <path d="M26 266v-46q0-20 18-20t18 20v46h-9v-44q0-10-9-10t-9 10v44zM378 262v-34h10v-14h9v14h12v34z" fill="#10271f"/>
+  <path d="M0 286q110-30 220-14t220-6v54H0z" fill="#10271f"/>
+  ${pts.map(([x,y])=>`<path d="M220 ${by}Q${220+(x-220)*.18} ${y+(by-y)*.42} ${x} ${y}" fill="none" stroke="#c79a2c" stroke-width="5" stroke-linecap="round"/>`).join('')}
+  <path d="M206 216q4 44-26 72 24-10 34-8 10 4 34 10-24-28-15-74z" fill="#c79a2c"/><path d="M222 216q4 40 26 74-24-28-15-74z" fill="#f0c64a"/>
+  ${pts.map(([x,y,p],i)=>{const f=done(p.it)/p.it.length,c=2*Math.PI*17;return`<g tabindex="0" role="button" data-go="${p.id}" aria-label="Fase ${i+1}, ${esc(p.name)}, ${Math.floor(f*100)}%"><circle cx="${x}" cy="${y}" r="22" fill="transparent"/><circle cx="${x}" cy="${y}" r="17" fill="${f===1?'#f0c64a':'#16352b'}" stroke="#5f7d6b" stroke-width="4"/><circle cx="${x}" cy="${y}" r="17" fill="none" stroke="#f0c64a" stroke-width="4" stroke-dasharray="${f*c} ${c}" transform="rotate(-90 ${x} ${y})"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-family="Marcellus,serif" font-size="16" fill="${f===1?'#14241e':'#fff'}">${i+1}</text></g>`}).join('')}`;
+}
+const row=i=>`<label class="it${on(i.k)?' ok':''}"><input type="checkbox" data-k="${i.k}"${on(i.k)?' checked':''}><span><b>${esc(i.a)}</b>${i.x?' <em>perdível</em>':''}${i.b?`<small>${esc(i.b)}</small>`:''}</span></label>`;
+function list(){
+  const q=norm($('q').value.trim()),v=cur();
+  $('intro').textContent=q?'Resultados em todas as versões.':v.intro;
+  $('tabs').innerHTML=V.map(x=>`<button role="tab" aria-selected="${x.id===ui.v}" data-v="${x.id}">${x.name}</button>`).join('');
+  $('chips').innerHTML=[['','Tudo'],['M','História'],['Q','Quests'],['B','Chefes'],['E','Itens'],['x','Só perdíveis']].map(([k,n])=>`<button data-f="${k}" aria-pressed="${ui.f===k}">${n}</button>`).join('')+`<button data-hide aria-pressed="${ui.hide}">Esconder feitos</button>`;
+  let h='';
+  for(const vv of q?V:[v])vv.ph.forEach((p,n)=>{
+    const its=p.it.filter(i=>(!ui.f||(ui.f==='x'?i.x:i.t===ui.f))&&(!ui.hide||!on(i.k))&&(!q||q.split(/\s+/).every(w=>i.s.includes(w))));
+    if(!its.length)return;const d=done(p.it),op=q||ui.open[p.id];
+    h+=`<details class="ph${d===p.it.length?' full':''}" id="${p.id}"${op?' open':''}><summary><span class="n">${n+1}</span><h2>${esc(p.name)}</h2><span class="tot">${d}/${p.it.length}</span><span class="meta">${q?esc(vv.name)+'. ':''}${esc(p.meta)}</span></summary>${p.warn&&!q?`<p class="warn"><b>Antes de seguir:</b> ${esc(p.warn)}</p>`:''}<div class="cols">${Object.keys(T).map(t=>{const g=its.filter(i=>i.t===t);return g.length?`<section class="grp${g.length>5?' long':''}"><h3>${T[t]}</h3>${g.map(row).join('')}</section>`:''}).join('')}</div></details>`});
+  $('list').innerHTML=h||'<p class="none">Nada encontrado com esses filtros.</p>';
+}
+const all=()=>{head();list()};
+function go(id,k){$('q').value='';ui.f='';ui.open[id]=1;saveUi();list();const e=k&&[...document.querySelectorAll('[data-k]')].find(x=>x.dataset.k===k);(e?e.closest('.it'):$(id))?.scrollIntoView({block:e?'center':'start'})}
+$('list').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;put(k,e.target.checked);e.target.closest('.it').classList.toggle('ok',e.target.checked);
+  const D=e.target.closest('details'),p=V.flatMap(v=>v.ph).find(p=>p.id===D.id),d=done(p.it);D.querySelector('.tot').textContent=d+'/'+p.it.length;D.classList.toggle('full',d===p.it.length);head()});
+$('list').addEventListener('toggle',e=>{if($('q').value.trim())return;if(e.target.open)ui.open[e.target.id]=1;else delete ui.open[e.target.id];saveUi()},true);
+$('tabs').onclick=e=>{const v=e.target.dataset.v;if(!v)return;ui.v=v;$('q').value='';if(!cur().ph.some(p=>ui.open[p.id]))ui.open[cur().ph[0].id]=1;saveUi();all()};
+$('chips').onclick=e=>{const d=e.target.dataset;if('hide'in d)ui.hide=!ui.hide;else if('f'in d)ui.f=d.f;else return;saveUi();list()};
+$('q').oninput=list;
+$('tree').onclick=e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)};
+$('tree').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go)}}};
+const say=t=>$('msg').textContent=t;
+$('copy').onclick=async()=>{const c=JSON.stringify(S);$('code').value=c;try{await navigator.clipboard.writeText(c);say('Código copiado.')}catch(e){$('code').select();say('Selecione o código acima e copie.')}};
+$('load').onclick=()=>{try{const o=JSON.parse($('code').value);if(!o||typeof o!=='object'||Array.isArray(o))throw 0;const n=merge(o);local();push();all();say(n?`${n} marcações carregadas.`:'Nada novo nesse código.')}catch(e){say('Esse código não é válido. Copie de novo no outro aparelho.')}};
+let arm=0;$('reset').onclick=()=>{if(!arm){arm=1;$('reset').textContent='Confirmar: zerar tudo';setTimeout(()=>{arm=0;$('reset').textContent='Zerar tudo'},5000);return}
+  arm=0;$('reset').textContent='Zerar tudo';const bk=JSON.stringify(S),t=Date.now();for(const k in S)S[k]=[0,t];local();push();all();$('code').value=bk;say('Progresso zerado. O código anterior ficou na caixa acima.')};
+where(0);if(!Object.keys(ui.open).length)ui.open[cur().ph[0].id]=1;all();
+(async()=>{try{if(!window.claude?.use)return;const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const id=db&&user&&await user.id();if(!id)return;
+  ref=db.doc('data/users/'+id+'/progress');
+  ref.onSnapshot(s=>{if(s.metadata?.fromCache)return;let n=0,r={};if(s.exists)try{r=JSON.parse(s.data().s);n=merge(r)}catch(e){}
+    if(n){local();all()}const first=!ready;ready=true;where(1);if(first&&Object.keys(S).some(k=>!r[k]||S[k][1]>r[k][1]))push()},()=>where(0));
+}catch(e){}})();
+}
+</script>
+</body></html>
