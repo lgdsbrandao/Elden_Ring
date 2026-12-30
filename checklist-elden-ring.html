@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Checklist de Elden Ring</title>
-<meta name="claude:search" content="Checklist interativo de Elden Ring em português, separado por fases na ordem recomendada: jogo base, Shadow of the Erdtree, Tarnished Pack, NG+ e Nightreign. A pessoa marca chefes, quests, itens e avisos do que se perde, filtra, busca e guarda o progresso. Visual verde-escuro e dourado com uma árvore que acende conforme as fases avançam. Guia, walkthrough, tracker 100%.">
+<meta name="claude:search" content="Checklist interativo de Elden Ring em português, separado por fases na ordem recomendada: jogo base, Shadow of the Erdtree, Tarnished Pack, NG+ e Nightreign. Tem três níveis de ajuda e links de mapa. A pessoa marca chefes, quests, itens e avisos do que se perde, filtra, busca e guarda o progresso. Visual verde-escuro e dourado com uma árvore que acende conforme as fases avançam. Guia, walkthrough, tracker 100%.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:wght@400;500;700&display=swap">
 <style>
@@ -72,12 +72,22 @@ summary::-webkit-details-marker{display:none}
 .grp{break-inside:avoid-column;margin-bottom:18px}
 .grp.long{break-inside:auto}
 .grp h3{font-size:19px;padding-bottom:6px}
-.it{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 12px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer;break-inside:avoid;min-height:44px}
+.it{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 12px;padding:9px 0;border-top:1px solid var(--line);break-inside:avoid;min-height:44px}
 .it input{appearance:none;width:24px;height:24px;margin:1px 0 0;border:2px solid var(--soft);border-radius:5px;display:grid;place-items:center;cursor:pointer}
 .it input:checked{background:var(--gold);border-color:var(--gold)}
 .it input:checked::after{content:"";width:6px;height:12px;border:solid #14241e;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
 .it b{font-weight:700}.it small{display:block;font-size:15.5px;line-height:1.38;color:var(--soft)}
 .it em{font-style:normal;font-weight:700;font-size:14px;color:var(--red);white-space:nowrap}
+.it label{cursor:pointer;display:block}
+.stp{margin:8px 0 2px;padding-inline-start:20px;font-size:16px;line-height:1.38}.stp li{padding:2px 0}.stp li::marker{font-weight:700;color:var(--soft)}
+.act{display:flex;flex-wrap:wrap;gap:0 18px}
+.act a,.act button{display:inline-flex;align-items:center;gap:6px;min-height:44px;background:none;border:0;padding:0;font-size:16px;font-weight:700;color:light-dark(#1d5a45,#f0c64a);text-decoration:underline;text-underline-offset:3px;text-align:start}
+.act svg{flex:none}
+.lv{border:0;margin:0;padding:0}.lv legend{padding:0 0 6px;font-weight:700}
+.lv div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--soft);border-radius:6px;overflow:hidden}
+.lv button{border:0;background:none;padding:8px 4px;font-weight:500}.lv button+button{border-inline-start:1px solid var(--soft)}
+.lv button[aria-pressed=true]{background:var(--gold);color:#14241e;font-weight:700}
+.lv p{color:var(--soft);font-size:15.5px;margin-top:6px}
 .it.ok b{text-decoration:line-through;text-decoration-thickness:1px;color:var(--soft)}
 .none{padding:28px 0;color:var(--soft)}
 .foot{background:var(--field);padding-block:34px;margin-top:20px}
@@ -93,6 +103,7 @@ summary::-webkit-details-marker{display:none}
 <main class="w">
  <div class="tools">
   <p class="intro" id="intro"></p>
+  <fieldset class="lv"><legend>Quanta ajuda você quer?</legend><div id="lv"></div><p id="lvt"></p></fieldset>
   <input type="search" id="q" placeholder="Buscar chefe, NPC, item ou lugar" aria-label="Buscar em todas as versões">
   <div class="chips" id="chips"></div>
  </div>
@@ -112,7 +123,7 @@ summary::-webkit-details-marker{display:none}
   <p id="msg" role="status"></p>
  </section>
  <section><h2>Como usar</h2>
-  <p>Os nomes estão em inglês para facilitar a busca em wikis. A lista cobre a rota, os chefes, as quests e os itens que mudam o jogo; não inclui cada baú ou material. Níveis são aproximados.</p>
+  <p>Os nomes estão em inglês para facilitar a busca em wikis. Os links de mapa abrem o mapa interativo da Fextralife: no ponto exato quando existe, ou na graça mais próxima para você seguir dali. A lista cobre a rota, os chefes, as quests e os itens que mudam o jogo; não inclui cada baú ou material. Níveis são aproximados.</p>
   <p style="margin-top:10px">Para conferir detalhes: <a href="https://eldenring.wiki.fextralife.com/Side+Quests">quests</a>, <a href="https://eldenring.wiki.fextralife.com/Legendary+Equipment">lendários</a>, <a href="https://eldenring.wiki.fextralife.com/Elden_Ring_Tarnished_Edition">Tarnished Edition</a>, <a href="https://consolepulse.com/multiplatform/elden-ring/guides/elden-ring-point-of-no-return-missables-guide">pontos sem volta</a>, <a href="https://www.gamepressure.com/elden-ring/all-quests/zd114c4">quests da DLC</a> e <a href="https://game8.co/games/Elden-Ring-Nightreign/archives/524897">Nightreign</a>.</p>
  </section>
 </div></footer>
@@ -635,6 +646,536 @@ E Vencer uma expedição sozinho
 ];
 </script>
 <script>
+/* Mapa: "item id rótulo". Id sem prefixo = superfície; u = subterrâneo; s = DLC; a = Ashen Capital. "*" = ponto exato; sem "*" = graça mais próxima. */
+const MAPA=`
+#limgrave
+liberar-o-torrent-e-o-level-up 403 Gatefront
+crafting-kit-com-o-kale 355 Church of Elleh
+spirit-calling-bell 355 Church of Elleh
+flask-of-wondrous-physick 787 Third Church of Marika
+whetstone-knife 403 Gatefront
+mapas-de-limgrave-west-e-east 403 Gatefront
+metade-esquerda-do-dectus-medallion 4256 Fort Haight West
+fringefolk-hero-s-grave 2 Stranded Graveyard
+varre-primeiro-encontro 457 The First Step
+boc-the-seamster 10 Agheel Lake North
+blaidd-primeiro-encontro 4258 *Mistwood Ruins
+kenneth-haight 4256 Fort Haight West
+roderika 29 *Stormhill Shack
+yura-cacador-de-dedos-sangrentos 499 Seaside Ruins
+sorceress-sellen 709 Waypoint Ruins Cellar
+alexander-preso-no-buraco 772 *Norte de Stormhill
+d-hunter-of-the-dead 4461 Summonwater Village Outskirts
+patches 1220 Murkwater Cave
+knight-bernahl 1219 Warmaster's Shack
+tree-sentinel 355 Church of Elleh
+flying-dragon-agheel 10 Agheel Lake North
+bloodhound-knight-darriwil 4260 *Forlorn Hound Evergaol
+night-s-cavalry 10 Agheel Lake North
+deathbird 1219 Warmaster's Shack
+bell-bearing-hunter 1219 Warmaster's Shack
+mad-pumpkin-head 709 Waypoint Ruins Cellar
+tibia-mariner 4461 Summonwater Village Outskirts
+beastman-of-farum-azula 372 Groveside Cave
+demi-human-chiefs 370 Coastal Cave
+guardian-golem 1570 Highroad Cave
+stonedigger-troll 460 Limgrave Tunnels
+black-knife-assassin 836 Deathtouched Catacombs
+grave-warden-duelist 1212 Murkwater Catacombs
+erdtree-burial-watchdog 4515 Stormfoot Catacombs
+ulcerated-tree-spirit 2 Stranded Graveyard
+#weeping
+castle-morne-e-leonine-misbegotten 493 Castle Morne Lift
+mapa-de-weeping-peninsula 474 Castle Morne Rampart
+sacred-tears-das-tres-igrejas 818 Fourth Church of Marika
+irina-e-edgar 486 Bridge of Sacrifice
+night-s-cavalry-da-peninsula 474 Castle Morne Rampart
+deathbird-da-peninsula 474 Castle Morne Rampart
+cemetery-shade 515 Tombsward Catacombs
+erdtree-burial-watchdog 729 Impaler's Catacombs
+runebear 501 Earthbore Cave
+miranda-the-blighted-bloom 3530 Tombsward Cave
+scaly-misbegotten 3884 Morne Tunnel
+#stormveil
+margit-the-fell-omen 4536 Castleward Tunnel
+godrick-the-grafted 931 Secluded Cell
+ativar-a-runa-do-godrick 967 Limgrave Tower Bridge
+iron-whetblade 912 Rampart Tower
+chrysalids-memento 5843 Liftside Chamber
+rogier-primeiro-encontro 1103 *Capela de Stormveil
+rogier-mancha-de-sangue-no-subsolo 5843 Liftside Chamber
+nepheli-loux 931 Secluded Cell
+gatekeeper-gostoc 905 Stormveil Main Gate
+crucible-knight-do-castelo 912 Rampart Tower
+ulcerated-tree-spirit-do-subsolo 5843 Liftside Chamber
+#liurnia
+glintstone-key 1067 Converted Tower
+red-wolf-of-radagon 2212 Schoolhouse Classroom
+rennala-queen-of-the-full-moon 2262 Debate Parlor
+radagon-icon 2262 Debate Parlor
+sword-of-night-and-flame 1524 Manor Lower Level
+carian-study-hall 1516 Study Hall Entrance
+the-four-belfries 1355 The Four Belfries
+metade-direita-do-haligtree-medallion 1063 Village of the Albinaurics
+ranni-contrato-inicial 1807 Ranni's Rise
+seluvis 1807 Ranni's Rise
+nepheli-na-village-of-the-albinaurics 1063 Village of the Albinaurics
+latenna-the-albinauric 4275 Slumbering Wolf's Shack
+rya-o-colar-roubado 6127 *Rya em Liurnia
+blackguard-big-boggart 4545 Boilprawn Shack
+hyetta 745 Lake-Facing Cliffs
+diallos-e-lanya 6128 *Diallos perto de Academy Gate Town
+yura-na-ponte-da-academia 950 Main Academy Gate
+rogier-e-a-maldicao 1599 *Black Knife Catacombs, nível superior
+boc-na-lake-facing-cliffs 745 Lake-Facing Cliffs
+miriel-pastor-of-vows 830 Church of Vows
+jar-bairn-em-jarburg 4266 Jarburg
+patches-no-scenic-isle 3200 Scenic Isle
+royal-knight-loretta 1544 Royal Moongazing Grounds
+glintstone-dragon-smarag 1067 Converted Tower
+glintstone-dragon-adula-primeiro-encontro 1807 Ranni's Rise
+omenkiller 1063 Village of the Albinaurics
+magma-wyrm-makar 1709 Ruin-Strewn Precipice Overlook
+royal-revenant 1141 Northern Liurnia Lake Shore
+bell-bearing-hunter-de-liurnia 830 Church of Vows
+night-s-cavalry-de-liurnia-2 1512 Gate Town Bridge
+death-rite-bird-e-deathbird 4546 Gate Town North
+tibia-mariner-de-liurnia 1514 Eastern Tableland
+cleanrot-knight 1301 Stillwater Cave
+bloodhound-knight 4269 Lakeside Crystal Cave
+crystalians 941 Academy Crystal Cave
+spirit-caller-snail 1071 Road's End Catacombs
+cemetery-shade-e-black-knife-assassin 1595 Black Knife Catacombs
+erdtree-burial-watchdog-de-liurnia 1535 Cliffbottom Catacombs
+#caelid
+starscourge-radahn 5856 Chamber Outside the Plaza
+radagon-s-soreseal-e-metade-direita-do-dectus 2356 Fort Faroth
+siofra-river-e-seu-mapa u1185 Siofra River Well Depths
+sellia-town-of-sorcery 3358 Sellia Under-Stair
+greyoll-e-greyoll-s-roar 2356 Fort Faroth
+ruins-greatsword 4543 Redmane Castle Plaza
+blaidd-em-siofra-river u2799 *Blaidd em Siofra River
+alexander-em-gael-tunnel 3024 Rear Gael Tunnel Entrance
+festival-com-blaidd-alexander-e-jerren 6138 *Redmane Castle
+millicent-e-gowry 3218 *Church of the Plague
+gurranq-beast-clergyman 1149 Bestial Sanctum
+sellen-lusat-e-jerren 4477 Sellia Hideaway
+commander-o-neil 3209 Heart of Aeonia
+decaying-ekzykes 1155 Caelid Highway South
+ancestor-spirit u1315 Worshippers' Woods
+dragonkin-soldier u1183 Siofra River Bank
+death-rite-bird-de-caelid 4514 Southern Aeonia Swamp Bank
+bell-bearing-hunter-de-dragonbarrow 2352 Isolated Merchant's Shack
+black-blade-kindred 1149 Bestial Sanctum
+flying-dragon-greyll 2323 Farum Greatbridge
+godskin-apostle 3151 Divine Tower of Caelid: Basement
+nox-swordstress-e-nox-monk 3357 Chair-Crypt of Sellia
+magma-wyrm 2910 Gael Tunnel
+fallingstar-beast 1178 Sellia Crystal Tunnel
+frenzied-duelist 4255 Gaol Cave
+cleanrot-knights 4544 Abandoned Cave
+beastman-duo 2972 Dragonbarrow Cave
+putrid-crystalian-trio 4477 Sellia Hideaway
+cemetery-shade-de-caelid 4466 Caelid Catacombs
+erdtree-burial-watchdog-duo 2933 Minor Erdtree Catacombs
+putrid-tree-spirit 4405 War-Dead Catacombs
+#subterraneo
+entrar-em-nokron u1545 Nokron, Eternal City
+mimic-tear u1901 Night's Sacred Ground
+moon-of-nokstella u2704 Nokstella, Eternal City
+elden-stars u4583 Great Waterfall Crest
+ranni-s-dark-moon 1407 Moonlight Altar
+ranni-fingerslayer-blade u1901 Night's Sacred Ground
+ranni-cursemark-of-death 2122 Divine Tower of Liurnia
+ranni-em-miniatura u1963 Ainsel River Main
+ranni-dark-moon-ring 5846 *Raya Lucaria Grand Library
+ranni-no-moonlight-altar 4126 Cathedral of Manus Celes
+blaidd-e-iji-desfecho 1807 Ranni's Rise
+irmao-do-d u1889 Great Waterfall Basin
+fia-lichdragon-fortissax u5401 Prince of Death's Throne
+mimic-tear-o-chefe u1545 Nokron, Eternal City
+regal-ancestor-spirit u1580 Ancestral Woods
+valiant-gargoyles u1593 Aqueduct-Facing Cliffs
+dragonkin-soldier-of-nokstella u1368 Ainsel River Downstream
+dragonkin-soldier-do-lake-of-rot u2710 Lake of Rot Shoreside
+astel-naturalborn-of-the-void u3002 Grand Cloister
+crucible-knight-siluria u4582 Deeproot Depths
+glintstone-dragon-adula-luta-final 4126 Cathedral of Manus Celes
+alecto-black-knife-ringleader 5844 Altar South
+#altus
+grand-lift-of-dectus 1855 Grand Lift of Dectus
+rykard-lord-of-blasphemy 4559 Audience Pathway
+comet-azur 1238 Primeval Sorcerer Azur
+marais-executioner-s-sword 3039 Castellan's Hall
+ancient-dragon-knight-kristoff 3032 Sainted Hero's Grave
+volcano-manor-tres-contratos 1234 Volcano Manor
+bernahl-contrato-em-dupla 1234 Volcano Manor
+patches-contrato-do-tragoth 1234 Volcano Manor
+rya-e-zorayas 4541 Temple of Eiglay
+tanith-depois-do-rykard 4564 Rykard, Lord of Blasphemy
+diallos-de-volcano-manor-a-jarburg 1234 Volcano Manor
+alexander-na-lava 4565 Seethewater River
+millicent-protese 5792 *Norte de Erdtree-Gazing Hill
+corhyn-e-goldmask 5762 Altus Highway Junction
+godskin-noble 4541 Temple of Eiglay
+godskin-apostle-de-dominula 3246 Windmill Heights
+full-grown-fallingstar-beast 1324 Ninth Mt. Gelmir Campsite
+abductor-virgins 1237 Subterranean Inquisition Chamber
+red-wolf-of-the-champion 2312 Gelmir Hero's Grave
+erdtree-burial-watchdog-de-altus 2254 Wyndham Catacombs
+kindred-of-rot 3568 Seethewater Cave
+night-s-cavalry-de-altus 5762 Altus Highway Junction
+black-knife-assassins-de-altus 5760 Sage's Cave
+necromancer-garris 5760 Sage's Cave
+stonedigger-troll-de-altus 1197 Old Altus Tunnel
+crystalian-duo 2770 Altus Tunnel
+omenkiller-e-miranda 4571 Perfumer's Grotto
+perfumer-tricia-e-misbegotten-warrior 1956 Unsightly Catacombs
+#leyndell
+draconic-tree-sentinel 2848 Capital Rampart
+godfrey-golden-shade 3933 West Capital Rampart
+morgott-the-omen-king 3222 Queen's Bedchamber
+bolt-of-gransax 1232 East Capital Rampart
+sanctified-whetblade 4112 Fortified Manor, First Floor
+mapa-de-leyndell 1232 East Capital Rampart
+goldmask-enigma-do-radagon 4121 Erdtree Sanctuary
+dung-eater 6133 *Fosso externo de Leyndell
+boggart-no-fosso 6133 *Fosso externo de Leyndell
+nepheli-kenneth-e-gostoc 1129 Godrick the Grafted
+boc-na-capital 1232 East Capital Rampart
+hyetta-e-a-frenzied-flame 5968 Frenzied Flame Proscription
+bernahl-no-fortified-manor 4112 Fortified Manor, First Floor
+mohg-the-omen 5857 Forsaken Depths
+esgar-priest-of-blood 5859 Leyndell Catacombs
+fell-twins 5863 Divine Tower of East Altus: Gate
+crucible-knight-duo 1192 Auriza Hero's Grave
+grave-warden-duelist-de-leyndell 4535 Auriza Side Tomb
+onyx-lord-de-leyndell 2860 Sealed Tunnel
+bell-bearing-hunter-de-leyndell 4573 Hermit Merchant's Shack
+deathbird-de-leyndell 2851 Minor Erdtree Church
+#mountaintops
+grand-lift-of-rold 3262 Grand Lift of Rold
+fire-giant 3550 Foot of the Forge
+forge-of-the-giants 3682 Forge of the Giants
+metade-esquerda-do-haligtree-medallion 3824 Castle Sol Rooftop
+eclipse-shotel 3769 Church of the Eclipse
+shabriri 3830 Zamor Ruins
+millicent-em-ancient-snow-valley-ruins 3513 Ancient Snow Valley Ruins
+commander-niall 3769 Church of the Eclipse
+black-blade-kindred-das-forbidden-lands 1452 Forbidden Lands
+night-s-cavalry-das-forbidden-lands 1452 Forbidden Lands
+borealis-the-freezing-fog 3267 Freezing Lake
+ancient-hero-of-zamor 3859 Giant-Conquering Hero's Grave
+ulcerated-tree-spirit-das-mountaintops 4511 Giants' Mountaintop Catacombs
+godskin-apostle-e-noble 2802 Spiritcaller Cave
+#haligtree
+mohg-lord-of-blood u4585 Dynasty Mausoleum Midpoint
+malenia-blade-of-miquella 4457 Haligtree Roots
+consecrated-snowfield 3262 Grand Lift of Rold
+ordina-liturgical-town 2986 Ordina, Liturgical Town
+golden-order-greatsword 5965 Cave of the Forlorn
+cleanrot-knight-finlay 3361 Drainage Channel
+marika-s-soreseal 3360 Elphael Inner Wall
+dragoncrest-greatshield-talisman 3361 Drainage Channel
+latenna-no-apostate-derelict 2991 Apostate Derelict
+millicent-desfecho 3361 Drainage Channel
+miquella-s-needle 5964 Malenia, Goddess of Rot
+varre-em-mohgwyn u4584 Dynasty Mausoleum Entrance
+nameless-white-masks-3 u4614 Palace Approach Ledge-Road
+loretta-knight-of-the-haligtree 4454 Haligtree Town Plaza
+great-wyrm-theodorix 2966 Consecrated Snowfield
+night-s-cavalry-duo 4578 Inner Consecrated Snowfield
+death-rite-bird-do-snowfield 2986 Ordina, Liturgical Town
+astel-stars-of-darkness 4577 Yelough Anix Tunnel
+putrid-grave-warden-duelist 3176 Consecrated Snowfield Catacombs
+stray-mimic-tear 2968 Hidden Path to the Haligtree
+#farum
+godskin-duo 3956 Dragon Temple
+maliketh-the-black-blade 4504 Beside the Great Bridge
+old-lord-s-talisman 4504 Beside the Great Bridge
+alexander-duelo-final 4286 Dragon Temple Lift
+recusant-bernahl 4504 Beside the Great Bridge
+cancelar-a-frenzied-flame 5708 Dragonlord Placidusax
+dragonlord-placidusax 4504 Beside the Great Bridge
+draconic-tree-sentinel-de-farum 4504 Beside the Great Bridge
+#cinzas
+sir-gideon-ofnir a7657 Erdtree Sanctuary
+godfrey-e-hoarah-loux a7658 Queen's Bedchamber
+radagon-e-elden-beast a7660 Elden Throne
+erdtree-s-favor-2 a7251 Leyndell, Capital of Ash
+goldmask-mending-rune-of-perfect-order a7251 Leyndell, Capital of Ash
+final-age-of-fracture a7662 Fractured Marika
+final-age-of-the-duskborn a7662 Fractured Marika
+final-age-of-order a7662 Fractured Marika
+final-blessing-of-despair a7662 Fractured Marika
+final-age-of-the-stars a7662 Fractured Marika
+final-lord-of-frenzied-flame a7662 Fractured Marika
+#d-gravesite
+entrar-no-realm-of-shadow u5710 Cocoon of the Empyrean
+mapa-de-gravesite-plain s654862 Three-Path Cross
+forges-antigas s654995 Ruined Forge Lava Intake
+seguidores-no-three-path-cross s654862 Three-Path Cross
+moore s654869 Main Gate Cross
+thiollier s655244 Pillar Path Cross
+igon-primeiro-encontro s655245 Pillar Path Waypoint
+blackgaol-knight s655026 Scorched Ruins
+ghostflame-dragon s654933 Greatbridge, North
+demi-human-swordmaster-onze s654938 Belurat Gaol
+chief-bloodfiend s655378 Rivermouth Cave
+death-knight-de-fog-rift s655223 Fog Rift Catacombs
+#d-belurat
+divine-beast-dancing-lion s654963 Stagefront
+scadutree-fragments-de-belurat s654891 Belurat, Tower Settlement
+hornsent-grandam s654900 Small Private Altar
+fire-knight-queelign-primeira-invasao s654891 Belurat, Tower Settlement
+#d-sul
+rellana-twin-moon-knight s655151 Castle-Lord's Chamber
+mapa-de-southern-shore s655250 Cerulean Coast
+charo-s-hidden-grave s655255 Charo's Hidden Grave
+st-trina-e-thiollier s655261 Garden of Deep Purple
+moore-e-a-st-trina s654869 Main Gate Cross
+igon-na-jagged-peak s655263 Foot of the Jagged Peak
+dragon-communion-priestess s655262 Grand Altar of Dragon Communion
+putrescent-knight s655260 Fissure Depths
+bayle-the-dread s655265 Jagged Peak Summit
+ancient-dragon-senessax s655264 Jagged Peak Mountainside
+jagged-peak-drakes s655263 Foot of the Jagged Peak
+ancient-dragon-man s655248 Dragon's Pit
+ghostflame-dragon-da-cerulean-coast s655250 Cerulean Coast
+demi-human-queen-marigga s655251 Cerulean Coast West
+death-rite-bird-do-charo-s s655255 Charo's Hidden Grave
+lamenter s655256 Lamenter's Gaol
+#d-altus
+mapa-de-scadu-altus s655191 Highroad Cross
+mapa-de-abyssal-woods s655669 Abyssal Woods
+leda-a-escolha s655191 Highroad Cross
+dryleaf-dane-duelo s655316 Moorth Ruins
+count-ymir-primeiro-sino s655254 Finger Ruins of Rhia
+count-ymir-segundo-sino s655659 Fingerstone Hill
+count-ymir-metyr s655108 Cathedral of Manus Metyr
+swordhand-of-night-jolan s655108 Cathedral of Manus Metyr
+metyr-mother-of-fingers s655327 Finger Birthing Grounds
+midra-lord-of-frenzied-flame s655675 Discussion Chamber
+jori-elder-inquisitor s655331 Darklight Catacombs
+black-knight-edredd s655323 Fort of Reprimand
+curseblade-labirith s655090 Bonny Gaol
+ghostflame-dragon-de-scadu-altus s655069 Moorth Highway, South
+#d-keep
+golden-hippopotamus s655322 Shadow Keep Main Gate
+messmer-the-impaler s655520 Dark Chamber Entrance
+specimen-storehouse-completa s655353 Storehouse, First Floor
+church-district s655343 Church District Entrance
+leda-contra-hornsent s655324 Main Gate Plaza
+sir-ansbach-secret-rite-scroll s655353 Storehouse, First Floor
+redmane-freyja-a-carta s655519 Storehouse, Seventh Floor
+leda-contra-ansbach s655353 Storehouse, First Floor
+fire-knight-queelign-desfecho s655343 Church District Entrance
+commander-gaius s655352 Shadow Keep, Back Gate
+scadutree-avatar s655367 *Scadutree Base
+tree-sentinels-do-hinterland s655660 Hinterland Bridge
+#d-rauh
+romina-saint-of-the-bud s655463 *Church of the Bud
+queimar-a-sealing-tree s655470 Church of the Bud
+mapa-de-rauh-ruins s655287 Rauh Ancient Ruins, East
+divine-beast-dancing-lion-de-rauh s655289 Rauh Ancient Ruins, West
+rugalea-the-great-red-bear s655208 Ancient Ruins Base
+death-knight-de-scorpion-river s655315 Scorpion River Catacombs
+#d-enir
+needle-knight-leda-e-aliados s655279 Cleansing Chamber Anteroom
+promised-consort-radahn s655282 Divine Gate Front Staircase
+#t-inicio
+hefty-scimitar 4256 Fort Haight West
+steel-armor-set 822 Isolated Merchant's Shack
+traje-tree-sentinel-para-o-torrent 1129 Godrick the Grafted
+idus-sword 1422 Liurnia Lake Shore
+silver-grooved-set-e-shield 1075 Bellum Church
+traje-silver-of-caria-para-o-torrent 1807 Ranni's Rise
+#t-meio
+reed-great-katana 2356 Fort Faroth
+traje-funereal-night-para-o-torrent 4573 Hermit Merchant's Shack
+knight-leontiel 3036 *Starscourge Radahn, Wailing Dunes
+#t-capital
+noble-broken-mask 4121 Erdtree Sanctuary
+`;
+const PASSOS=`
+#limgrave
+liberar-o-torrent-e-o-level-up :: Siga a estrada ao norte da Church of Elleh, desviando do Tree Sentinel. | Descanse em Gatefront. Se a Melina não vier, visite outra graça do mundo aberto. | Aceite o acordo. Você recebe o Spectral Steed Whistle; equipe no menu rápido.
+chegar-a-roundtable-hold :: Continue descansando em graças novas ou enfrente Margit até a Melina oferecer a viagem. | Fale com todos duas vezes. | Volte depois de cada chefe principal: quase toda quest muda alguma fala aqui.
+spirit-calling-bell :: Libere o Torrent. | Passe o tempo até a noite na Church of Elleh. | Fale com a bruxa sentada no muro e aceite o sino. Vem junto a Lone Wolf Ashes.
+flask-of-wondrous-physick :: Entre na igreja a leste, já em Mistwood. | O frasco está na bacia diante da estátua. | Misture as lágrimas em qualquer graça. Ele recarrega ao descansar.
+whetstone-knife :: Em Gatefront Ruins, procure a escada para o porão. | Abra o baú atrás da porta. | A Ash of War Storm Stomp vem junto.
+metade-esquerda-do-dectus-medallion :: Entre no Fort Haight pelo lado leste. | Suba a torre pela escada. | O baú está no topo. A outra metade fica no Fort Faroth, em Caelid.
+fringefolk-hero-s-grave :: Use duas Stonesword Keys na névoa ao lado da graça Stranded Graveyard. | Corra entre as alcovas para escapar da carruagem. | Dá Golden Seed e a Banished Knight Oleg no fim.
+varre-primeiro-encontro :: Fale até as falas se repetirem. | Não ataque. | Depois do Godrick, ele aparece na Rose Church, em Liurnia.
+boc-the-seamster :: De dia, siga a voz que pede ajuda até uma arvorezinha isolada. | Acerte uma vez e fale com ele. | Entre na Coastal Cave e fale de novo logo no começo. | Vença os Demi-Human Chiefs e entregue o Tailoring Tools.
+blaidd-primeiro-encontro :: Passe por Mistwood Ruins e ouça o uivo. | Pergunte ao Kalé sobre o uivo para aprender Finger Snap. | Volte às ruínas e use o gesto embaixo dele. | No Forlorn Hound Evergaol, invoque Blaidd pelo sinal e vença Darriwil. | Fale com ele depois da luta.
+kenneth-haight :: Procure um homem gritando em cima de uma ruína na estrada. | Vença o cavaleiro no topo do Fort Haight. | Fale com Kenneth no lugar original e depois dentro do forte. | Ele volta à cena só depois de Morgott.
+roderika :: Fale até receber a Spirit Jellyfish. | Mais tarde, pegue o Chrysalids' Memento em Stormveil. | Entregue na Roundtable Hold.
+yura-cacador-de-dedos-sangrentos :: Fale com ele embaixo da ruína; ele avisa do dragão. | Suba o rio até perto da Murkwater Cave. | Quando Nerijus invadir, resista: Yura entra para ajudar. | Fale com ele depois.
+sorceress-sellen :: Desça a escada em Waypoint Ruins. | Vença o Mad Pumpkin Head. | Fale com ela atrás da porta e aceite ser aprendiz.
+alexander-preso-no-buraco :: Siga os gritos ao norte de Stormhill. | Fale com ele. | Bata por trás com golpes fortes até ele sair. | Fale outra vez.
+d-hunter-of-the-dead :: Fale com ele na estrada antes da vila. | Vença o Tibia Mariner e pegue a Deathroot. | Mostre a D. Ele marca um portal no mapa que leva ao Bestial Sanctum.
+patches :: Abra o baú no fundo da caverna. | Lute até ele se render e pare de bater na hora. | Fale de novo: ele vira comerciante.
+#weeping
+castle-morne-e-leonine-misbegotten :: Atravesse a Bridge of Sacrifice e desça toda a península. | Suba o elevador e cruze o pátio pelo lado dos muros. | Desça até a praia. | O chefe é rápido: role para o lado e bata depois do salto.
+irina-e-edgar :: Fale com Irina na beira da estrada depois da ponte. | Entregue a carta a Edgar, no alto do Castle Morne. | Vença o chefe e fale com Edgar de novo. | Volte à estrada. | Edgar invade depois no Revenger's Shack, em Liurnia.
+walking-mausoleum :: Ache as patas com crânios brancos. | Suba o Torrent por baixo e quebre os crânios com cuidado. | Quando ele deitar, entre e escolha a Remembrance. Cada um funciona uma vez.
+oridys-s-rise :: Procure três tartarugas espectrais em volta da torre. | Bata em cada uma. | Uma fica na água e outra em cima de uma árvore ou pedra. | Suba para pegar a Memory Stone.
+#stormveil
+margit-the-fell-omen :: Suba o caminho depois de Castleward Tunnel. | Chame o Rogier pelo sinal dourado. | Ele atrasa os golpes: espere a mão descer antes de rolar. | A Margit's Shackle prende ele no chão duas vezes, só na primeira fase.
+godrick-the-grafted :: Escolha o caminho lateral, mais seguro que o portão. | Fale com Nepheli antes da arena para poder chamá-la. | Fique perto das pernas. | Na segunda fase, afaste-se quando a cabeça do dragão soltar fogo.
+ativar-a-runa-do-godrick :: Do castelo, saia pela ponte da Limgrave Tower Bridge. | Passe os golens. | Suba ao topo da torre e interaja com os dedos. | Equipe a runa na graça e use um Rune Arc.
+rogier-primeiro-encontro :: Na capela com o altar, fale com ele. | Invoque-o contra Margit ou depois do Godrick procure na Roundtable Hold. | Compre as Ashes of War dele.
+rogier-mancha-de-sangue-no-subsolo :: Do Liftside Chamber, desça pelos telhados e bordas até o nível mais baixo. | Vença ou contorne o Ulcerated Tree Spirit. | Toque a mancha ao lado do rosto gigante. | Conte a Rogier na Roundtable Hold.
+nepheli-loux :: Procure a sala com ela pouco antes do Godrick. | Esgote a conversa. | Chame pelo sinal na névoa. | Depois ela vai à Roundtable Hold, no andar de baixo.
+gatekeeper-gostoc :: Aceite ou recuse o caminho lateral; ele continua vivo. | Ele rouba parte das suas runas quando você morre no castelo. | Não ataque. Compre dele depois do Godrick.
+roderika-vira-spirit-tuner :: Entregue o Memento. | Fale com Hewg sobre ela. | Volte para Roderika, depois Hewg, e repita. | Saia e volte à Roundtable: ela melhora as Spirit Ashes.
+#liurnia
+glintstone-key :: Olhe o mapa que está perto do portão selado da academia. | Vá à ilha a oeste onde Smarag dorme. | Pegue a chave no corpo atrás dele e saia correndo. | Use no selo do South ou do East Gate.
+red-wolf-of-radagon :: Passe pela Schoolhouse Classroom. | Ele desvia bastante: ataque depois da investida. | Um espírito resistente ajuda a dividir a atenção.
+rennala-queen-of-the-full-moon :: Fase 1: acerte as alunas envoltas em luz dourada. | Quando o escudo cair, ataque Rennala. | Fase 2: chegue perto rápido e desvie do raio para o lado. | Depois, fale com ela para redistribuir pontos.
+sword-of-night-and-flame :: Na Manor Lower Level, suba aos telhados. | Procure a abertura e desça à sala do baú. | Exige 24 de INT e de FÉ.
+metade-direita-do-haligtree-medallion :: Suba pela lateral da vila. | Passe pela ponte e procure um jarro parado na colina. | Bata nele para desfazer o disfarce. | Fale com Albus até ele entregar.
+ranni-contrato-inicial :: Atravesse Caria Manor e vença Loretta. | Suba Ranni's Rise e aceite servir a ela. | Fale com Iji, Blaidd e Seluvis no andar de baixo. | Volte à Ranni e siga para Siofra.
+seluvis :: Aceite a poção na torre dele. | Dar a Nepheli tira ela do resto do jogo; prefira entregar a Gideon. | Volte a Seluvis e compre feitiços. | Ache o porão escondido nas ruínas próximas. | Leve a Amber Starlight antes de dar a lâmina à Ranni.
+nepheli-na-village-of-the-albinaurics :: Fale com ela na entrada da vila. | Invoque-a contra o Omenkiller. | Na Roundtable, fale com ela, com Gideon e com ela de novo. | Vá à Chapel of Anticipation por um dos Four Belfries e pegue a Stormhawk King. | Entregue a ela.
+latenna-the-albinauric :: Fale com Albus primeiro. | Atravesse a Lakeside Crystal Cave e vença o Bloodhound Knight. | Suba até a cabana e fale com Latenna. | Aceite levá-la. Só depois pegue a outra metade em Castle Sol.
+rya-o-colar-roubado :: Fale com Rya no pavilhão. | Vá ao Boilprawn Shack e compre o colar. | Entregue a ela e receba o convite. | Encontre-a no topo do Grand Lift of Dectus para ir ao Volcano Manor.
+blackguard-big-boggart :: Compre o colar da Rya. | Compre o camarão e fale até ele confiar em você. | Encontre-o depois no fosso de Leyndell.
+hyetta :: Fale com ela nas Lake-Facing Cliffs. | Entregue uma Shabriri Grape a cada encontro. | Uma está em Stormveil, outra com Edgar no Revenger's Shack. | Ela segue para as Purified Ruins, depois perto da Gate Town Bridge e na Bellum Church. | A última é a Fingerprint Grape, do Festering Fingerprint Vyke.
+diallos-e-lanya :: Fale com ele na Roundtable Hold. | Encontre-o ao lado do corpo de Lanya. | Volte à Roundtable e ouça sobre os Recusants. | Ele vai ao Volcano Manor.
+thops :: Fale com ele na Church of Irith. | Dentro da academia, ache outra Glintstone Key no salão com o lustre. | Entregue. | Procure por ele depois perto da Schoolhouse Classroom.
+yura-na-ponte-da-academia :: Na ponte do portão principal, ache o sinal vermelho no chão. | Entre e vença o Ravenmount Assassin com Yura. | Fale com ele depois.
+varre-rose-church :: Vença Godrick e fale com os Two Fingers. | Na Rose Church, critique os Two Fingers e aceite os Festering Bloody Fingers. | Faça três invasões; não precisa ganhar. | Leve o Lord of Blood's Favor até o sangue de uma donzela. | Há corpos que servem na Church of Inhibition e na Chapel of Anticipation. | Receba o Pureblood Knight's Medal.
+fia-weathered-dagger :: Deixe Fia abraçar você e fale em segredo. | Depois de avançar em Altus, ela entrega a Weathered Dagger. | Dê a D. | Descanse e volte: a porta perto de Hewg está aberta.
+rogier-e-a-maldicao :: Nas Black Knife Catacombs, bata na parede ilusória do nível superior. | Vença a assassina e pegue a Black Knifeprint. | Entregue a Rogier. | Sirva Ranni, pergunte sobre a Night of the Black Knives e volte a ele.
+boc-na-lake-facing-cliffs :: Fale com ele na graça. | Leve o Gold Sewing Needle, do baú na Church of Vows. | Ele ajusta roupas de graça.
+#caelid
+starscourge-radahn :: Abra o festival e fale com todos no castelo. | Use o portal e monte o Torrent. | Corra em ziguezague até os sinais dourados e chame todos. | Chame de novo os que caírem. | Quando ele sumir no céu, continue galopando: ele cai como meteoro.
+siofra-river-e-seu-mapa :: Vá ao Siofra River Well, em Mistwood. | Desça o elevador. | O mapa está entre as ruínas ao norte.
+radagon-s-soreseal-e-metade-direita-do-dectus :: Entre no Fort Faroth. | O Soreseal está em um corpo nos níveis de dentro. | Suba ao telhado pelas escadas. | O medalhão está no baú do topo.
+sellia-town-of-sorcery :: Suba aos telhados pelas raízes e escadas. | Acenda as três torres com braseiros. | As barreiras da cidade somem. | O caminho central leva aos chefes Nox.
+greyoll-e-greyoll-s-roar :: Vá para trás dela, perto da cauda. | Use arma com sangramento. | Ela não se move, mas o rugido assusta: recue. | Quando ela cai, os filhotes próximos também caem.
+blaidd-em-siofra-river :: Do Siofra River Bank, suba ao mirante a leste. | Fale até ele citar Seluvis. | Receba a carta de Seluvis e entregue a Sellen. | Sellen fala do festival. Volte a Blaidd.
+alexander-em-gael-tunnel :: Chegue ao fundo do Gael Tunnel e abra a porta pelo lado oeste, ou venha pela entrada de trás. | Fale com ele. | Ele segue para Redmane Castle.
+festival-com-blaidd-alexander-e-jerren :: Com o festival ativo, fale com Jerren no pátio, Blaidd e Alexander. | Esgote as falas antes do portal. | Vença Radahn. | Fale com Alexander na praia da arena e com Jerren no castelo.
+millicent-e-gowry :: Fale com Gowry na cabana ao sul de Sellia. | Vença O'Neil e leve a Unalloyed Gold Needle. | Descanse e pegue a agulha consertada. | Na Church of the Plague, entregue a Millicent. | Descanse e fale de novo com ela e com Gowry.
+gurranq-beast-clergyman :: Use o portal marcado por D. | Entregue cada Deathroot e fale. | Perto da quarta ele ataca: tire um pouco da vida e fale quando parar. | Com nove, ele entrega a Ancient Dragon Smithing Stone.
+sellen-lusat-e-jerren :: Consiga Comet Azur e mostre a Sellen. | Use a chave dela em Sellia Hideaway, atrás de uma parede ilusória, e ache Lusat. | Com Radahn morto, veja o corpo dela em Witchbane Ruins. | Leve o Primal Glintstone ao corpo atrás de uma parede em Three Sisters. | Na porta da Rennala, escolha o sinal dourado para ajudar Sellen ou o vermelho para Jerren.
+#subterraneo
+entrar-em-nokron :: Vença Radahn. | Vá à cratera ao sul de Mistwood, perto do Fort Haight. | Desça pelas pedras flutuantes, com cuidado na queda.
+mimic-tear :: Em Night's Sacred Ground, vença ou contorne os Silver Tears. | Use uma Stonesword Key na estátua de imp. | O baú está na sala.
+ranni-fingerslayer-blade :: Atravesse Nokron até Night's Sacred Ground. | O baú está no fim, sob o gigante sentado. | Entregue à Ranni e receba a Carian Inverted Statue.
+ranni-cursemark-of-death :: Coloque a estátua no pedestal do Carian Study Hall. | O prédio vira de cabeça para baixo. | Desça pelo teto e lustres até a ponte da torre. | A marca está no topo, em um corpo.
+ranni-em-miniatura :: Em Renna's Rise, use o portal do topo. | Pegue a boneca perto da primeira graça. | Descanse e escolha falar com ela, três vezes ou mais. | Cruze Nokstella e vença a Baleful Shadow. | Pegue a Discarded Palace Key.
+ranni-dark-moon-ring :: Vá à Grand Library da Rennala. | Abra o baú perto dela com a chave. | Guarde o anel.
+ranni-no-moonlight-altar :: Desça o Lake of Rot até o Grand Cloister. | Entre no caixão ao fundo. | Vença Astel e suba o elevador. | Na Cathedral of Manus Celes, pule no buraco. | Coloque o anel no dedo da Ranni.
+blaidd-e-iji-desfecho :: Termine a parte do Moonlight Altar. | Volte a Ranni's Rise e enfrente Blaidd. | Veja o Iji na estrada para Caria Manor. | Leia: é um final triste.
+fia-lichdragon-fortissax :: Leve Cursemark of Death. | Vença os Fia's Champions no trono. | Fale e deixe Fia abraçar você. | Dê a marca, descanse e volte. | Toque nela para entrar no sonho e vença Fortissax. | Receba a runa.
+irmao-do-d :: Depois da morte de D, pegue o Twinned Set. | Desça a Nokron e siga até a Great Waterfall Basin. | Fale com o irmão, a leste da graça. | Entregue o conjunto. | Ele aparece com a Fia depois do sonho.
+#altus
+grand-lift-of-dectus :: Pegue as metades em Fort Haight e Fort Faroth. | No elevador, escolha erguer o medalhão. | Sem elas, suba pela Ruin-Strewn Precipice e vença Makar.
+rykard-lord-of-blasphemy :: Pegue a Serpent-Hunter na entrada da arena. | Use o ataque forte dela de longe; funciona sem melhorar muito. | Na segunda fase, afaste-se das caveiras que caem. | Termine os contratos antes.
+comet-azur :: Suba a montanha a partir do Hermit Village. | Vença ou contorne a Demi-Human Queen Maggie. | Fale com Azur no penhasco. | Exige 60 de INT.
+volcano-manor-tres-contratos :: Aceite o convite de Tanith e pegue a chave da sala. | Leia a carta na mesa. | Use o sinal vermelho no alvo marcado no mapa. | Volte, fale com Tanith e pegue a próxima. | O terceiro fica nas Mountaintops.
+bernahl-contrato-em-dupla :: Faça ao menos o primeiro contrato. | Fale com Bernahl no salão. | Entre no Fortified Manor, em Leyndell, e use o sinal. | Lute ao lado dele. | Volte e fale.
+patches-contrato-do-tragoth :: Fale com Patches no Volcano Manor. | Procure o sinal vermelho na Ruin-Strewn Precipice, perto de Makar. | Vença Tragoth. | Dá o Bull-Goat Set.
+rya-e-zorayas :: Fale com Rya no quarto dela depois do primeiro contrato. | Ache a passagem secreta na Guest Hall e chegue ao Temple of Eiglay. | Vença o Godskin Noble e pegue o Serpent's Amnion. | Entregue a Rya. | Fale com Tanith. Guarde o Tonic em vez de dar.
+tanith-depois-do-rykard :: Volte ao salão e fale com ela. | Vá à arena de Rykard e observe. | Se atacar Tanith, o Crucible Knight dela aparece. Dá o Aspects of the Crucible: Breath.
+diallos-de-volcano-manor-a-jarburg :: Fale com ele no salão depois de um contrato. | Vença Rykard. | Procure em Jarburg e fale também com Jar Bairn. | Volte depois: há uma invasão de caçadores e um desfecho.
+alexander-na-lava :: Procure Alexander tomando banho de lava. | O Magma Wyrm fica perto. | Fale até ele citar as Mountaintops.
+millicent-protese :: Entregue a agulha em Caelid antes. | Pegue a Valkyrie's Prosthesis no Shaded Castle. | Entregue a Millicent. | Vença o Godskin Apostle em Dominula. | Fale com ela em Windmill Heights.
+corhyn-e-goldmask :: Fale com Corhyn na estrada de Altus. | Procure Goldmask parado em uma ponte quebrada, no norte de Altus. | Conte a Corhyn. | Fale com os dois na ponte. | Depois eles vão à capital.
+yura-e-eleonora :: Vá à Second Church of Marika. | Fale com Yura caído. | Vença Eleonora quando ela invadir. | Pegue a lança dupla e o Nagakiba dele.
+#leyndell
+draconic-tree-sentinel :: Lute montado, em volta das árvores. | Quando ele ergue o martelo, saia do lugar: vem raio. | O escudo reflete feitiços.
+godfrey-golden-shade :: Suba pela galeria oeste. | Role para dentro dos golpes do machado. | Dá a terceira Talisman Pouch.
+morgott-the-omen-king :: Chame Melina pelo sinal dourado. | Os golpes lembram os de Margit, mais rápidos. | Na segunda fase, corra da chuva de espadas. | Dá Great Runes e libera o elevador para o norte.
+ativar-runas-nas-divine-towers :: Radahn: torre de Caelid, escalada por fora. | Rykard: torre oeste de Altus, pelo Sealed Tunnel. | Morgott e Mohg: torre leste, depois dos Fell Twins. | Malenia: Isolated Divine Tower, por portal em Leyndell.
+bolt-of-gransax :: Da East Capital Rampart, desça o elevador e siga pela ala com a lança gigante. | Desça da varanda e ande sobre a lança. | Interaja com o brilho no meio dela.
+goldmask-enigma-do-radagon :: Compre Law of Regression com Corhyn ou Miriel, usando o Golden Order Principia. | Chegue a 37 de INT com talismãs e poção, se preciso. | Leia a mensagem diante da estátua e lance. | Leia o texto novo e conte a Goldmask, em Leyndell. | Fale com Corhyn.
+dung-eater :: Mostre uma Seedbed Curse a ele na Roundtable. | Pegue a chave e abra a cela no esgoto. | Vença-o no fosso, com o sinal vermelho. | Volte à cela e entregue cinco Seedbed Curses. | Receba a Mending Rune of the Fell Curse.
+boggart-no-fosso :: Fale com Boggart no fosso leste. | Ouça sobre o Dung Eater. | Depois de libertar o Dung Eater, volte e fale com Boggart. | Pegue o que ficar e use o sinal vermelho.
+nepheli-kenneth-e-gostoc :: Dê a Stormhawk King a Nepheli. | Tenha Kenneth no Fort Haight. | Vença Morgott. | Vá à sala do trono de Stormveil e fale com os três.
+boc-na-capital :: Pegue o Prattling Pate "You're beautiful" em Hermit Village. | Fale com Boc perto da graça. | Use a cabeça ao lado dele. | Fale outra vez. Não dê a Larval Tear.
+hyetta-e-a-frenzied-flame :: Desça o poço em Leyndell até os Shunning-Grounds. | Vença Mohg e abra a parede atrás do altar. | Desça as plataformas de túmulos. | Tire a armadura para abrir a porta. | Tocar os Three Fingers trava o final. | Fale com Hyetta depois.
+bernahl-no-fortified-manor :: Aceite o contrato no Volcano Manor. | Ache o sinal vermelho no salão principal. | Vença Vargram e Wilhelm. | Volte a Bernahl.
+#mountaintops
+fire-giant :: Chame Alexander pelo sinal. | Monte o Torrent. | Ataque o tornozelo com a tala. | Na segunda fase, acerte as mãos e as costas. | Quando ele rolar, fuja para o lado.
+forge-of-the-giants :: Vença o Fire Giant e suba a corrente até a borda. | Descanse na graça. | Fale com Melina e aceite. | Se tiver a Frenzied Flame, a opção é outra.
+metade-esquerda-do-haligtree-medallion :: Entre em Castle Sol. | Vença Commander Niall. | Suba o elevador e a escada até o topo. | Fale com o espírito e pegue o medalhão.
+founding-rain-of-stars :: Procure Heretical Rise ao norte do Freezing Lake. | A ponte é invisível: jogue Rainbow Stones ou siga a neve. | Entre pela varanda e abra o baú.
+shabriri :: Fale com ele no alto de Zamor Ruins. | Ele sugere a Frenzied Flame para salvar Melina. | Não é obrigatório aceitar.
+millicent-em-ancient-snow-valley-ruins :: Entregue a prótese e fale em Dominula antes. | Ela está ao lado da graça. | Fale até o fim. | Siga para o Haligtree.
+goldmask-e-corhyn-no-stargazer-s-ruins :: Resolva o enigma da capital. | Procure os dois a leste do Freezing Lake. | Fale com Corhyn até ele duvidar do mestre.
+juno-hoslow :: Leia a terceira carta. | Siga a marca no mapa e use o sinal vermelho. | Vença Juno e pegue o Hoslow's Petal Whip. | Volte a Tanith.
+#haligtree
+mohg-lord-of-blood :: Chegue pelo medalhão do Varré ou pelo portal no oeste do Snowfield. | Pegue a Purifying Crystal Tear com Eleonora, na Second Church of Marika. | Coloque no Physick antes da luta. | Quando ele contar até três, beba e continue curando.
+malenia-blade-of-miquella :: Ela recupera vida quando acerta, até no escudo. | Quando ela paira no ar, corra para longe e role no fim do combo. | Ataques com congelamento e sangramento ajudam. | Na segunda fase, afaste-se da flor.
+consecrated-snowfield :: Junte as duas metades. | No Grand Lift of Rold, troque a ação para o medalhão secreto. | Passe pelo Hidden Path, que tem ponte invisível.
+ordina-liturgical-town :: Entre no Evergaol da cidade. | Acenda quatro chamas nos telhados e casas. | As assassinas são invisíveis: use a Sentry's Torch. | Saia e use o portal.
+latenna-no-apostate-derelict :: Vá à igreja no norte do Snowfield. | Chame Latenna perto da mulher gigante. | Fale com ela e descanse. | Pegue a pedra de melhoria.
+millicent-desfecho :: Desça do Drainage Channel até a água podre. | Vença o Ulcerated Tree Spirit. | Recarregue a área e ache os dois sinais. | Dourado: ajuda contra as irmãs. Vermelho: trai. | Fale com ela e pegue a agulha.
+miquella-s-needle :: Ajude Millicent e pegue a Unalloyed Gold Needle. | Vença Malenia. | Interaja com a flor na arena. | Ganha a Miquella's Needle e uma Somber Ancient Dragon Smithing Stone.
+nameless-white-masks-3 :: Ande pelo lago de sangue antes do palácio. | Cada um invade em um ponto diferente. | O último dá a White Mask.
+#farum
+godskin-duo :: Chame Bernahl pelo sinal, se ele ainda for aliado. | Os dois dividem uma barra; eles revivem. | Durma os dois com Sleep Pots. | Use os pilares para separar.
+maliketh-the-black-blade :: Fase 1: Beast Clergyman, fique perto e bata depois do combo. | Fase 2: ele salta bastante; use a Blasphemous Claw para devolver golpes brilhantes. | A vida máxima cai com os golpes.
+dragonlord-placidusax :: Da graça, desça o elevador e siga as ruínas até a borda. | Desça pelas plataformas ao lado. | Deite no espaço vazio marcado. | Fique perto das pernas; quando sumir, role no mergulho.
+alexander-duelo-final :: Ajude Alexander até o Fire Giant. | Fale com ele na plataforma. | Aceite o duelo. | Pegue o Shard e as tripas, e leve ao Jar Bairn em Jarburg.
+recusant-bernahl :: Siga em direção à grande ponte. | Ele invade no pátio antes da graça. | Desvie da maldição do Devourer's Scepter. | Pegue o Beast Champion Set.
+cancelar-a-frenzied-flame :: Tenha a Miquella's Needle. | Vença Placidusax. | Use a agulha no menu, dentro da arena.
+#cinzas
+sir-gideon-ofnir :: Chegue ao Erdtree Sanctuary. | Interrompa os feitiços com pressão constante. | Ele cai rápido se você não der espaço.
+godfrey-e-hoarah-loux :: Pule quando ele pisar no chão. | Na segunda fase ele agarra: role para o lado, não para trás. | Fique com bastante estamina.
+radagon-e-elden-beast :: Radagon é fraco a fogo; Elden Beast resiste a sagrado. | Pule as ondas de luz do martelo. | Guarde frascos para a segunda. | Corra para perto dela quando voar para longe. | Do anel dourado, pule ou role no fechamento.
+erdtree-s-favor-2 :: Desça ao pátio com cinzas. | Três Ulcerated Tree Spirits surgem. | Corra pela raiz até o corpo na árvore e use a graça para fugir.
+goldmask-mending-rune-of-perfect-order :: Resolva o enigma e fale nas Mountaintops. | Depois de Maliketh, procure o corpo dele na área das cinzas. | Pegue a runa e o conjunto. | Fale com Corhyn ali perto.
+#d-gravesite
+entrar-no-realm-of-shadow :: Vença Radahn e Mohg. | Volte à arena do Mohg. | Fale com Leda. | Toque o braço que sai do casulo.
+seguidores-no-three-path-cross :: Fale com Ansbach e Freyja na cruz. | Vá aos outros pontos: Hornsent, Moore, Thiollier e Leda. | Recarregue e fale outra vez depois de cada cruz de Miquella.
+moore :: Fale e compre dele. | Procure os Forager Brood, criaturas que se escondem e entregam cookbooks. | Não os ataque. | Depois do encanto quebrado, ele pede conselho. "Put it behind you" faz dele um oponente em Enir-Ilim; "Remain sad forever" encerra a quest.
+thiollier :: Siga a cruz ao sul de Gravesite. | Compre a Concoction. | Fale outra vez depois de achar a cruz sobre St. Trina.
+igon-primeiro-encontro :: Procure o homem gritando no chão. | Fale até repetir. | Siga pelo Dragon's Pit para a Jagged Peak.
+#d-belurat
+divine-beast-dancing-lion :: Troque de elemento junto com ele: raio, gelo e vento. | Fique embaixo ou atrás. | Freyja pode ser chamada, conforme o progresso.
+hornsent-grandam :: Pegue a Storeroom Key em Belurat. | Abra a porta perto do Small Private Altar e fale. | Vença o leão e vista a Divine Beast Head. | Fale de novo e volte depois para receber mais. | Faça antes de Messmer.
+fire-knight-queelign-primeira-invasao :: Explore a cidade até ele invadir. | Vença e pegue o Crusade Insignia. | Vá à Church of the Crusade para a segunda. | Pegue a Prayer Room Key.
+#d-sul
+rellana-twin-moon-knight :: Chame Leda, se o encanto não quebrou. | Os combos são longos: espere o último golpe. | Na segunda fase, pule as três ondas das luas.
+st-trina-e-thiollier :: Desça a Stone Coffin Fissure e vença o Putrescent Knight. | Beba o néctar e morra. Repita quatro vezes até ela falar. | Conte a Thiollier. | Beba outra vez, ouça o recado e conte de novo. | Vença a invasão dele e fale outra vez.
+moore-e-a-st-trina :: Depois do encanto quebrado, fale com Moore sobre o passado dele. | Fale com Thiollier e conte sobre St. Trina. | Volte a Moore antes de queimar a árvore.
+igon-na-jagged-peak :: Fale com ele no pé da montanha. | Vença o primeiro drake e siga até o Grand Altar. | Vença a dupla de drakes e receba o Igon's Furled Finger. | Use na arena do Bayle.
+dragon-communion-priestess :: Fale com Florissax no Grand Altar. | Volte conforme avança na Jagged Peak. | Escolha se dá a Thiollier's Concoction. | Vença Bayle e retorne.
+putrescent-knight :: Pule no fundo da fissura. | Pule a onda de fogo fantasma. | Role para o lado quando o cavalo voltar sozinho.
+bayle-the-dread :: Chame Igon pelo sinal. | A Dragon-Hunter's Great Katana tem golpe especial contra ele. | Mire a perna ferida e a cabeça. | Raio e fogo dele doem: use proteção.
+#d-altus
+leda-a-escolha :: Chegue perto de Shadow Keep até a mensagem do encanto. | Volte ao Highroad Cross. | Fale com Leda e responda. | Fale também com Hornsent e com os outros nos lugares deles.
+dryleaf-dane-duelo :: Leia a Monk's Missive no Highroad Cross. | Vá às Moorth Ruins. | Use May the Best Win diante dele. | Vença, de preferência com os punhos. | Pegue as Dryleaf Arts.
+count-ymir-primeiro-sino :: Fale com Ymir na catedral. | Pegue o mapa e o colar com furos. | Vá às Finger Ruins of Rhia, no sul. | Toque o sino no centro e volte.
+count-ymir-segundo-sino :: Fale com Ymir e pegue o segundo mapa. | No Church District, ache a estátua de Marika. | Use o gesto O Mother, achado em Bonny Village. | Siga ao Hinterland e toque o sino.
+count-ymir-metyr :: Volte à catedral e fale. | Quando Ymir sair, inspecione a cadeira e desça. | Toque o sino e vença Metyr. | Volte à catedral e enfrente Ymir.
+swordhand-of-night-jolan :: Fale com ela na catedral antes e depois de cada sino. | Vença a invasão de Anna em uma das ruínas. | Vença Jolan com Ymir. | Dê uma Iris. A de Grace a transforma em Spirit Ash.
+midra-lord-of-frenzied-flame :: Atravesse a floresta agachado. | Os olhos gigantes não morrem; dá para desviar dos golpes deles com parry. | Na mansão, ache a passagem do andar de cima. | Bata sem parar: a postura dele quebra fácil.
+mapa-de-abyssal-woods :: Desça os Recluses' Rivers a leste de Scadu Altus. | Entre no caixão, no fundo. | Atravesse Darklight Catacombs e vença Jori. | O mapa está pouco depois.
+#d-keep
+golden-hippopotamus :: Fique ao lado da barriga. | Fogo e a lâmina na cabeça funcionam. | Fuja da mordida que agarra.
+messmer-the-impaler :: Chame Hornsent. | Chegue perto e role para dentro das estocadas. | Na segunda fase, espere as serpentes terminarem. | Dá para entrar com a bênção em 12 ou mais.
+church-district :: Entre pelo portão lateral, por barco. | Desça à Sunken Chapel e puxe a alavanca que drena a água. | Volte pelos níveis baixos. | Procure a estátua de Marika para o Hinterland.
+leda-contra-hornsent :: Fale com Leda e Hornsent no Highroad Cross. | No pátio, ache os dois sinais. | Dourado ajuda Leda; vermelho ajuda Hornsent. | Fale com quem sobrar.
+sir-ansbach-secret-rite-scroll :: Fale com Ansbach no primeiro andar. | Ache Freyja no sétimo. | Pegue o Secret Rite Scroll nos andares da Storehouse. | Conte a Ansbach sobre Freyja e receba a carta antes de entregar o pergaminho. | Entregue e fale de novo.
+redmane-freyja-a-carta :: Fale com Freyja no sétimo andar. | Fale com Ansbach e receba a Letter for Freyja. | Entregue e esgote as falas. | Ela luta contra Leda ou contra você no fim.
+leda-contra-ansbach :: Depois do pergaminho, recarregue a área. | Ache os sinais perto do Ansbach. | Escolha um lado. | Ajudar Ansbach garante ele no fim.
+fire-knight-queelign-desfecho :: Abra a Prayer Room com a chave. | Fale com ele. | Entregue a Iris of Grace para a Spirit Ash ou a Iris of Occultation para a espada.
+#d-rauh
+romina-saint-of-the-bud :: Fogo funciona bem. | Fuja da chuva de borboletas vermelhas. | Leve cura para Scarlet Rot.
+queimar-a-sealing-tree :: Confira a fase inteira das quests. | Use o Messmer's Kindling na árvore. | A cena leva a Enir-Ilim.
+#d-enir
+needle-knight-leda-e-aliados :: Chame Ansbach, Thiollier e os outros sinais. | Vença um por vez. | Leda entra na metade. | Pegue os equipamentos deles.
+promised-consort-radahn :: Complete a bênção em 20 se puder. | Escudo grande com sangramento e lança é a saída mais segura. | Na segunda fase, role para a esquerda dele nas luzes. | Se ele agarrar você duas vezes, é derrota.
+`;
+</script>
+<script>
 {
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const T={M:'História principal',Q:'Quests de NPC',B:'Chefes opcionais',E:'Exploração e itens'};
@@ -642,8 +1183,16 @@ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),sl
 const V=DATA.map(v=>({...v,ph:v.ph.map(([id,name,meta,warn,body])=>({id,name,meta,warn,it:body.trim().split('\n').map(l=>{
   const m=l.match(/^([MQBE])(!?) (.+?)(?: :: (.+))?$/);if(!m)throw Error(l);
   return{k:id+'.'+slug(m[3]),t:m[1],x:!!m[2],a:m[3],b:m[4]||'',s:norm(m[3]+' '+(m[4]||'')+' '+name)}})}))}));
+const LV=[['Leve','Só o objetivo, sem dizer onde. Toque em “Ver dica” quando travar.'],['Média','Onde fica, o essencial e o ponto no mapa.'],['Completa','Tudo da média, mais o passo a passo e a busca de vídeo. Tem spoilers.']];
+const block=t=>{const o={};let p='';for(const l of t.trim().split('\n')){if(l[0]==='#'){p=l.slice(1);continue}const m=l.match(/^(\S+) (?::: )?(.+)$/);o[p+'.'+m[1]]=m[2]}return o};
+const MID={'':['vm6a67b6fa9240c157fd42bc83','#tabber-Overland_Map'],u:['vm6a67bad89240c157fd42bcf2','#tabber-Underground_Map'],s:['vm6a67bd0d9240c157fd42be01','#tabber-Realm_Of_Shadow_Map'],a:['vm6a67bcf49240c157fd42bdc6','#tabber-Ashen_Capital_Map']};
+const MP=block(MAPA),ST=block(PASSOS);
+for(const k in MP){const m=MP[k].match(/^([usa]?)(\d+) (\*?)(.+)$/),d=MID[m[1]];MP[k]={u:`https://eldenring.wiki.fextralife.com/Interactive_Map?mapId=${d[0]}&markerId=${m[2]}${d[1]}`,x:!!m[3],n:m[4]}}
+for(const k in ST)ST[k]=ST[k].split(' | ');
+const PIN='<svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M8 0a8 8 0 0 0-8 8c0 5 8 12 8 12s8-7 8-12a8 8 0 0 0-8-8z" fill="currentColor"/><circle cx="8" cy="8" r="3" fill="var(--bg)"/></svg>';
+const up={};
 const ALL=V.flatMap(v=>v.ph.flatMap(p=>p.it)),KEY='er-check-v1';
-let S={},ui={v:'base',f:'',hide:false,open:{}};
+let S={},ui={v:'base',f:'',hide:false,open:{},lv:2};
 try{S=JSON.parse(localStorage.getItem(KEY))||{};Object.assign(ui,JSON.parse(localStorage.getItem(KEY+'-ui'))||{})}catch(e){}
 if(!V.some(v=>v.id===ui.v))ui.v='base';
 const on=k=>!!(S[k]&&S[k][0]),done=a=>a.filter(i=>on(i.k)).length;
@@ -676,12 +1225,18 @@ function tree(v){
   <path d="M206 216q4 44-26 72 24-10 34-8 10 4 34 10-24-28-15-74z" fill="#c79a2c"/><path d="M222 216q4 40 26 74-24-28-15-74z" fill="#f0c64a"/>
   ${pts.map(([x,y,p],i)=>{const f=done(p.it)/p.it.length,c=2*Math.PI*17;return`<g tabindex="0" role="button" data-go="${p.id}" aria-label="Fase ${i+1}, ${esc(p.name)}, ${Math.floor(f*100)}%"><circle cx="${x}" cy="${y}" r="22" fill="transparent"/><circle cx="${x}" cy="${y}" r="17" fill="${f===1?'#f0c64a':'#16352b'}" stroke="#5f7d6b" stroke-width="4"/><circle cx="${x}" cy="${y}" r="17" fill="none" stroke="#f0c64a" stroke-width="4" stroke-dasharray="${f*c} ${c}" transform="rotate(-90 ${x} ${y})"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-family="Marcellus,serif" font-size="16" fill="${f===1?'#14241e':'#fff'}">${i+1}</text></g>`}).join('')}`;
 }
-const row=i=>`<label class="it${on(i.k)?' ok':''}"><input type="checkbox" data-k="${i.k}"${on(i.k)?' checked':''}><span><b>${esc(i.a)}</b>${i.x?' <em>perdível</em>':''}${i.b?`<small>${esc(i.b)}</small>`:''}</span></label>`;
+const row=i=>{const L=Math.max(ui.lv,up[i.k]||0),m=MP[i.k],st=ST[i.k],a=[];
+  if(L>1&&m)a.push(`<a href="${esc(m.u)}" target="_blank" rel="noopener">${PIN}${m.x?'Ver no mapa: ':'Mapa, graça mais próxima: '}${esc(m.n)}</a>`);
+  if(L===1&&(i.b||m||st))a.push(`<button data-up="2" data-i="${i.k}">Ver dica</button>`);
+  if(L===2&&st)a.push(`<button data-up="3" data-i="${i.k}">Passo a passo</button>`);
+  if(L===3)a.push(`<a href="https://www.youtube.com/results?search_query=${encodeURIComponent((i.k.startsWith('r-')?'elden ring nightreign ':'elden ring ')+i.a)}" target="_blank" rel="noopener">Buscar vídeo</a>`);
+  return`<div class="it${on(i.k)?' ok':''}" data-r="${i.k}"><input type="checkbox" id="c-${i.k}" data-k="${i.k}"${on(i.k)?' checked':''}><div><label for="c-${i.k}"><b>${esc(i.a)}</b>${i.x?' <em>perdível</em>':''}${L>1&&i.b?`<small>${esc(i.b)}</small>`:''}</label>${L===3&&st?`<ol class="stp">${st.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}${a.length?`<div class="act">${a.join('')}</div>`:''}</div></div>`};
 function list(){
   const q=norm($('q').value.trim()),v=cur();
   $('intro').textContent=q?'Resultados em todas as versões.':v.intro;
   $('tabs').innerHTML=V.map(x=>`<button role="tab" aria-selected="${x.id===ui.v}" data-v="${x.id}">${x.name}</button>`).join('');
   $('chips').innerHTML=[['','Tudo'],['M','História'],['Q','Quests'],['B','Chefes'],['E','Itens'],['x','Só perdíveis']].map(([k,n])=>`<button data-f="${k}" aria-pressed="${ui.f===k}">${n}</button>`).join('')+`<button data-hide aria-pressed="${ui.hide}">Esconder feitos</button>`;
+  $('lv').innerHTML=LV.map((l,n)=>`<button data-lv="${n+1}" aria-pressed="${ui.lv===n+1}">${l[0]}</button>`).join('');$('lvt').textContent=LV[ui.lv-1][1];
   let h='';
   for(const vv of q?V:[v])vv.ph.forEach((p,n)=>{
     const its=p.it.filter(i=>(!ui.f||(ui.f==='x'?i.x:i.t===ui.f))&&(!ui.hide||!on(i.k))&&(!q||q.split(/\s+/).every(w=>i.s.includes(w))));
@@ -697,6 +1252,8 @@ $('list').addEventListener('toggle',e=>{if($('q').value.trim())return;if(e.targe
 $('tabs').onclick=e=>{const v=e.target.dataset.v;if(!v)return;ui.v=v;$('q').value='';if(!cur().ph.some(p=>ui.open[p.id]))ui.open[cur().ph[0].id]=1;saveUi();all()};
 $('chips').onclick=e=>{const d=e.target.dataset;if('hide'in d)ui.hide=!ui.hide;else if('f'in d)ui.f=d.f;else return;saveUi();list()};
 $('q').oninput=list;
+$('lv').onclick=e=>{const n=+e.target.dataset.lv;if(!n)return;ui.lv=n;for(const k in up)delete up[k];saveUi();list();$('lv').querySelector(`[data-lv="${n}"]`).focus()};
+$('list').addEventListener('click',e=>{const d=e.target.dataset;if(!d.up)return;up[d.i]=+d.up;const r=e.target.closest('.it'),i=ALL.find(i=>i.k===d.i);r.outerHTML=row(i);document.getElementById('c-'+d.i).focus({preventScroll:true})});
 $('tree').onclick=e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)};
 $('tree').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go)}}};
 const say=t=>$('msg').textContent=t;
